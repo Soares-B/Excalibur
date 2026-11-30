@@ -1,0 +1,16 @@
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.AssemblyInfoInputs.cache
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.AssemblyInfo.cs
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.csproj.CoreCompileInputs.cache
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\bin\Debug\net11.0\EstudosCSharp.exe
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\bin\Debug\net11.0\EstudosCSharp.deps.json
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\bin\Debug\net11.0\EstudosCSharp.runtimeconfig.json
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\bin\Debug\net11.0\EstudosCSharp.runtimeconfig.dev.json
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\bin\Debug\net11.0\EstudosCSharp.dll
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\bin\Debug\net11.0\EstudosCSharp.pdb
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.dll
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\refint\EstudosCSharp.dll
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.pdb
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.genruntimeconfig.cache
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\ref\EstudosCSharp.dll
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosC.BBD55A1F.Up2Date
