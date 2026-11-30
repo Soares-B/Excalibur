@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EstudosCSharp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bc26883871be976ab730981fb7a8089bd7f5c087")]
 [assembly: System.Reflection.AssemblyProductAttribute("EstudosCSharp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EstudosCSharp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -14,3 +14,4 @@ C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\Est
 C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.genruntimeconfig.cache
 C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\ref\EstudosCSharp.dll
 C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosC.BBD55A1F.Up2Date
+C:\Users\Defesa Civil2\Documents\Codes\bruno\EstudosCSharp\obj\Debug\net11.0\EstudosCSharp.sourcelink.json
