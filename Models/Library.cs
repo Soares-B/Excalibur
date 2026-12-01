@@ -3,6 +3,7 @@ namespace Excalibur.Models;
 internal class Library
 {
     private List<Media> Medias = new List<Media>();
+    private Database database = new Database(@"Data\Storage.db");
 
     public void DisplayList()
     {
@@ -22,7 +23,7 @@ internal class Library
         
     }
 
-    public bool AddMedia(Media media)
+    public bool AddMedia(Media media, string? tableName = "Medias")
     {
         if (media == null)
         {
@@ -30,6 +31,7 @@ internal class Library
             return false;
         }
 
+        database.AddMediaDB(media);
         Medias.Add(media);
         return true;
     }

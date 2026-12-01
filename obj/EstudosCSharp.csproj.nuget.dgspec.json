@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Defesa Civil2\\Documents\\Codes\\bruno\\EstudosCSharp\\EstudosCSharp.csproj": {}
+    "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Defesa Civil2\\Documents\\Codes\\bruno\\EstudosCSharp\\EstudosCSharp.csproj": {
+    "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\bruno\\EstudosCSharp\\EstudosCSharp.csproj",
+        "projectUniqueName": "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj",
         "projectName": "EstudosCSharp",
-        "projectPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\bruno\\EstudosCSharp\\EstudosCSharp.csproj",
+        "projectPath": "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj",
         "packagesPath": "C:\\Users\\Defesa Civil2\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\bruno\\EstudosCSharp\\obj\\",
+        "outputPath": "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Defesa Civil2\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -45,6 +45,12 @@
         "net11.0": {
           "framework": "net11.0",
           "targetAlias": "net11.0",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
