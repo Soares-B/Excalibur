@@ -1,6 +1,6 @@
 namespace Excalibur.Models;
 
-enum MediaCategory
+public enum MediaCategory
 {
     Anime,
     Book,
