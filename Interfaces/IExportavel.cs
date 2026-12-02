@@ -1,4 +1,4 @@
-namespace MediaTypes.interfaces;
+namespace MediaCategory.interfaces;
 
 interface IExportavel
 {

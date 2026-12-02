@@ -5,6 +5,11 @@ internal class Library
     private List<Media> Medias = new List<Media>();
     private Database database = new Database(@"Data\Storage.db");
 
+    public Library()
+    {
+        Medias = database.GetMedias();
+    }
+
     public void DisplayList()
     {
         if (Medias.Count > 0)

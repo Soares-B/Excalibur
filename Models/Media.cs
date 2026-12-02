@@ -4,9 +4,9 @@ internal class Media
 {
     public string Name { get; private set; }
     public int Year { get; private set; }
-    public MediaType Type { get; private set; }
+    public MediaCategory Category { get; private set; }
 
-    public Media(string name, int year, MediaType type)
+    public Media(string name, int year, MediaCategory category)
     {
         Name = name;
 
@@ -19,12 +19,12 @@ internal class Media
             Year = 0;
         }
 
-        Type = type;
+        Category = category;
     }
 
     public void DisplayInfo()
     {
-        Console.WriteLine($"{this.Name} é um {this.Type}, produzido em {this.Year}");
+        Console.WriteLine($"{this.Name} é um {this.Category}, produzido em {this.Year}");
     }
 
     public void Rename(string newName)

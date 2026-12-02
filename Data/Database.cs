@@ -35,26 +35,24 @@
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     Name TEXT NOT NULL,
                     Year INTEGER,
-                    Type TEXT NOT NULL
+                    Category TEXT NOT NULL
                 );
             ";
             command.ExecuteNonQuery();
         }
 
-        public void CreateTables(string tableName, string type)
+        public void CreateTables(string tableName, string category)
         {
             using var command = connection.CreateCommand();
 
-            switch (type)
+            switch (category)
             {
                 case "Book":
                     command.CommandText = @$"
                         CREATE TABLE IF NOT EXISTS Books(
-                            Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            Name TEXT NOT NULL,
-                            Year INTEGER,
-                            Type TEXT NOT NULL,
+                            MediaID INTEGER PRIMARY KEY AUTOINCREMENT,
                             Author TEXT
+                            FOREIGN KEY (MediaID) REFERENCES Medias(Id)
                         )
                     ";
                     command.ExecuteNonQuery();
@@ -62,11 +60,9 @@
                 case "Game":
                     command.CommandText = @$"
                         CREATE TABLE IF NOT EXISTS Games(
-                            Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            Name TEXT NOT NULL,
-                            Year INTEGER,
-                            Type TEXT NOT NULL,
+                            MediaID INTEGER PRIMARY KEY AUTOINCREMENT,
                             Developer TEXT
+                            FOREIGN KEY (MediaID) REFERENCES Medias(Id)
                         );
                     ";
                     command.ExecuteNonQuery();
@@ -78,48 +74,61 @@
 
             command.CommandText = @$"
                 CREATE TABLE IF NOT EXISTS [{tableName}](
-                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    Name TEXT NOT NULL,
-                    Year INTEGER,
-                    Type TEXT NOT NULL
+                    MediaID INTEGER PRIMARY KEY AUTOINCREMENT,
+                    Category TEXT NOT NULL
                 );
             ";
 
             command.ExecuteNonQuery();
         }
 
-        public void InsertValues(Media media, string tableName, string type)
+        public void InsertValues(Media media, string tableName, string category)
         {
             using var command = connection.CreateCommand();
-            using var typeCommand = connection.CreateCommand();
+            using var categoryCommand = connection.CreateCommand();
 
-            switch (type)
+            switch (category)
             {
                 case "Book":
-                    typeCommand.CommandText = @$"
-                        INSERT INTO Books(Name, Year, Type, Author)
-                        VALUES($name, $year, $type, $author)
+                    categoryCommand.CommandText = @$"
+                        INSERT INTO Books(Name, Year, Category, Author)
+                        VALUES($name, $year, $category, $author);
                     ";
-                    typeCommand.Parameters.AddWithValue("$name", media.Name);
-                    typeCommand.Parameters.AddWithValue("$year", media.Year);
-                    typeCommand.Parameters.AddWithValue("$type", media.Type.ToString());
+                    categoryCommand.Parameters.AddWithValue("$name", media.Name);
+                    categoryCommand.Parameters.AddWithValue("$year", media.Year);
+                    categoryCommand.Parameters.AddWithValue("$category", media.Category.ToString());
 
                     if (media is Book book)
                     {
-                        typeCommand.Parameters.AddWithValue("$author", (object?)book.Author ?? DBNull.Value);
+                        categoryCommand.Parameters.AddWithValue("$author", (object?)book.Author ?? DBNull.Value);
                     }
-                    typeCommand.ExecuteNonQuery();
+                    categoryCommand.ExecuteNonQuery();
+                    break;
+                case "Game":
+                    categoryCommand.CommandText = @$"
+                        INSERT INTO Games(Name, Year, Category, Developer)
+                        VALUES($name, $year, $category, $developer);
+                    ";
+                    categoryCommand.Parameters.AddWithValue("$name", media.Name);
+                    categoryCommand.Parameters.AddWithValue("$year", media.Year);
+                    categoryCommand.Parameters.AddWithValue("$category", media.Category.ToString());
+
+                    if (media is Game game)
+                    {
+                        categoryCommand.Parameters.AddWithValue("$developer", (object?)game.Developer ?? DBNull.Value);       
+                    }
+                    categoryCommand.ExecuteNonQuery();
                     break;
             }
 
             command.CommandText = @$"
-                INSERT INTO [{tableName}](Name, Year, Type)
-                VALUES($name, $year, $type)
+                INSERT INTO [{tableName}](Name, Year, Category)
+                VALUES($name, $year, $category)
             ";
 
             command.Parameters.AddWithValue("$name", media.Name);
             command.Parameters.AddWithValue("$year", media.Year);
-            command.Parameters.AddWithValue("$type", media.Type.ToString());
+            command.Parameters.AddWithValue("$category", media.Category.ToString());
 
             command.ExecuteNonQuery();
         }
@@ -128,9 +137,38 @@
         {
             using var command = connection.CreateCommand();
 
-            CreateTables(tableName, media.Type.ToString());
-            InsertValues(media, tableName, media.Type.ToString());
+            CreateTables(tableName, media.Category.ToString());
+            InsertValues(media, tableName, media.Category.ToString());
 
         }
         
+        public List<Media> GetMedias(string tableName = "Medias")
+        {
+            List<Media> medias = new List<Media>();
+            using var command = connection.CreateCommand();
+
+            command.CommandText = $"SELECT * FROM [{tableName}]";
+            using var reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                string name = reader.GetString(reader.GetOrdinal("Name"));
+                int year = reader.GetInt32(reader.GetOrdinal("Year"));
+                string category = reader.GetString(reader.GetOrdinal("Category"));
+
+            switch (category)
+                {
+                    case "Book":
+                        medias.Add(new Book(name, year));
+                        break;
+                    case "Game":
+                        medias.Add(new Game(name, year));
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            return medias;
+        }
     }
