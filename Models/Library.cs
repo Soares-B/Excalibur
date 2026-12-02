@@ -7,7 +7,12 @@ internal class Library
 
     public Library()
     {
-        Medias = database.GetMedias();
+        Medias = database.GetAllMedias();
+
+        foreach(Media media in Medias)
+        {
+            Console.WriteLine($"{media.Name}, {media.Year}, {media.Category}");
+        }
     }
 
     public void DisplayList()
