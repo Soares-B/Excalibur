@@ -1,13 +1,13 @@
 namespace Excalibur.Models;
 
-internal class Library
+internal class Library : IDisposable
 {
     private List<Media> Medias = new List<Media>();
     private Database database = new Database(@"Data\Storage.db");
 
     public Library()
     {
-        Medias = database.GetMedias();
+        Medias = database.GetAllMedias();
     }
 
     public void DisplayList()
@@ -17,7 +17,7 @@ internal class Library
             Console.WriteLine("-----------------------------------------------------------------");
             foreach(Media media in Medias)
             {
-                Console.WriteLine($"- {media.Name}, {media.Year}");
+                Console.WriteLine($"ID: {media.Id} - {media.Name}, lançado em {media.Year} é {media.Category}");
             }
             Console.WriteLine("-----------------------------------------------------------------");
         }
@@ -28,7 +28,7 @@ internal class Library
         
     }
 
-    public bool AddMedia(Media media, string? tableName = "Medias")
+    public bool AddMedia(Media media)
     {
         if (media == null)
         {
@@ -36,9 +36,81 @@ internal class Library
             return false;
         }
 
-        database.AddMediaDB(media);
+        long id = database.AddMediaDB(media);
+
+        if (id < 0)
+        {
+            return false;
+        }
+
+        media.InsertID(id);
         Medias.Add(media);
         return true;
+    }
+
+    public bool RemoveMedia(long id)
+    {
+        if (id <= 0)
+        {
+            Console.WriteLine("Mídia inexistente");
+            return false;
+        }
+
+        bool deleted = database.RemoveMediaDB(id);
+        if (deleted)
+        {
+            Medias.Remove(Medias.Find(media => media.Id == id));    
+            
+        }
+        return true;
+    }
+
+    public bool ModifyInfo(long id, string column, string data)
+    {
+        if (id < 1)
+        {
+            Console.WriteLine("Mídia inexistente");
+            return false;
+        }
+
+        int index = Medias.FindIndex(media => media.Id == id);
+
+        if(index == -1)
+        {
+            return false;
+        }
+
+        Media mediaModified = Medias[index];
+
+        if (!mediaModified.IsValidProperty(column))
+        {
+            return false;
+        }
+        
+        if (string.IsNullOrWhiteSpace(data))
+        {
+            return false;    
+        }
+
+        if (column == "Year" && (!int.TryParse(data, out int year) || year <= 0))
+        {
+            return false;
+        }
+
+
+        bool modifiedDB = database.ModifyInfoDB(id, column, data);   
+
+        if (!modifiedDB)
+        {
+            return false;   
+        }
+
+        return mediaModified.modifyInfo(mediaModified, column, data);
+    }
+
+    public void Dispose()
+    {
+        database.Dispose();
     }
 
 }

@@ -360,11 +360,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj",
+      "projectUniqueName": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj",
       "projectName": "EstudosCSharp",
-      "projectPath": "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj",
+      "projectPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\EstudosCSharp.csproj",
       "packagesPath": "C:\\Users\\Defesa Civil2\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\obj\\",
+      "outputPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Defesa Civil2\\AppData\\Roaming\\NuGet\\NuGet.Config"
