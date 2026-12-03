@@ -16,7 +16,7 @@ internal class Database : IDisposable
 
         try
         {
-            connection.Open();
+            DBOpen();
             InitialTable();
         }
         catch
@@ -25,6 +25,14 @@ internal class Database : IDisposable
             throw;
         }
         
+    }
+
+    public void DBOpen()
+    {
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA foreign_keys = ON;";
+        command.ExecuteNonQuery();
     }
 
     public void InitialTable()
@@ -39,7 +47,7 @@ internal class Database : IDisposable
                 CREATE TABLE IF NOT EXISTS Medias(
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     Name TEXT NOT NULL,
-                    Year INTEGER,
+                    Year INTEGER NOT NULL,
                     Category TEXT NOT NULL
                 );
             ";
@@ -212,7 +220,12 @@ internal class Database : IDisposable
         List<Media> DBMedias = new List<Media>();
         using var command = connection.CreateCommand();
 
-        command.CommandText = "SELECT * FROM Medias";
+        command.CommandText = @"
+            SELECT * FROM Medias
+            LEFT JOIN Books ON Medias.Id = Books.MediaID
+            LEFT JOIN Games ON Medias.Id = Games.MediaID
+        ";
+
 
         using var reader = command.ExecuteReader();
 
@@ -222,28 +235,20 @@ internal class Database : IDisposable
             string name = reader.GetString(reader.GetOrdinal("Name"));
             int year = reader.GetInt32(reader.GetOrdinal("Year"));
             string category = reader.GetString(reader.GetOrdinal("Category"));
-
-            using var depthCommand = connection.CreateCommand();
-
-            depthCommand.CommandText = "SELECT * FROM " + category + 's' + " WHERE MediaID = $id;";
-            depthCommand.Parameters.AddWithValue("$id", id);
-
-            using var depthReader = depthCommand.ExecuteReader();
-            depthReader.Read();
+            string? author = reader.IsDBNull(reader.GetOrdinal("Author")) ? null : reader.GetString(reader.GetOrdinal("Author"));
+            string? developer = reader.IsDBNull(reader.GetOrdinal("Developer")) ? null : reader.GetString(reader.GetOrdinal("Developer"));
 
             switch (category)
             {
                 case "Book":
                     {
-                        string author = depthReader.GetString(depthReader.GetOrdinal("Author"));
                         Book book = new Book(name, year, author);
                         book.InsertID(id);
                         DBMedias.Add(book);
                         break;
                     }
                 case "Game":
-                    {
-                        string developer = depthReader.GetString(depthReader.GetOrdinal("Developer"));
+                    {                       
                         Game game = new Game(name, year, developer);
                         game.InsertID(id);
                         DBMedias.Add(game);

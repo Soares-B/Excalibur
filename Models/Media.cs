@@ -11,13 +11,12 @@ internal class Media
     {
         Name = name;
 
-        if (year > 0)
-        {
-            Year = year;
-        }
-        else
+        if (year <= 0)
         {
             Year = 0;
+        } else
+        {
+            Year = year;
         }
 
         Category = category;

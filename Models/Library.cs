@@ -17,7 +17,23 @@ internal class Library : IDisposable
             Console.WriteLine("-----------------------------------------------------------------");
             foreach(Media media in Medias)
             {
-                Console.WriteLine($"ID: {media.Id} - {media.Name}, lançado em {media.Year} é {media.Category}");
+                Console.Write($"ID: {media.Id} - {media.Name}, lançado em {media.Year} é {media.Category}");
+                switch(media.Category)
+                {
+                    case MediaCategory.Book:
+                        if (media is Book book)
+                        {
+                            Console.Write($" ({book.Author})");
+                        }
+                        break;
+                    case MediaCategory.Game:
+                        if (media is Game game)
+                        {
+                            Console.Write($" ({game.Developer})");
+                        }
+                        break;
+                }
+                Console.WriteLine();
             }
             Console.WriteLine("-----------------------------------------------------------------");
         }
