@@ -1,6 +1,6 @@
 namespace Excalibur.Models;
 
-internal class Media
+public class Media
 {
     public string Name { get; private set; }
     public int Year { get; private set; }

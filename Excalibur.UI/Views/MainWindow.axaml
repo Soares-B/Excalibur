@@ -1,0 +1,103 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Excalibur.UI.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="using:Excalibur.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Excalibur.UI.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Excalibur">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid ColumnDefinitions="200,*, 400"
+        RowDefinitions="60,*">
+
+        <TextBlock
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Text="Cabeçalho"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+        />
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="0"
+            Orientation="Vertical"
+            Spacing="10"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+        >
+            <Button Content="Library" Width="100" Height="50" HorizontalAlignment="Center"/>
+            <Button Content="Favorites" Width="100" Height="50" HorizontalAlignment="Center"/>
+            <Button Content="Config" Width="100" Height="50" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <ListBox
+            Grid.Row="1"
+            Grid.Column="1"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            ItemsSource="{Binding Medias}"
+            SelectionMode="Single"
+            SelectedItem="{Binding SelectedMedia, Mode=TwoWay}" 
+        >
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:Media">
+                    <TextBlock Text="{Binding Name}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Border
+            Grid.Row="1"
+            Grid.Column="2"
+            Background="#cccccc"
+            CornerRadius="10"
+            Padding="10"
+        >
+            <Grid
+                RowDefinitions="2*,3*"
+            >
+                <Image
+                    Source="/Assets/avalonia-logo.ico"
+                    Width="128"
+                    Height="128"
+                    Stretch="UniformToFill"
+                />
+                <StackPanel
+                    Grid.Row="1"
+                    Orientation="Vertical"
+                >
+                    <TextBlock Text="{Binding SelectedMedia.Name}" Width="100" Height="50" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding SelectedMedia.Year}" Width="100" Height="50" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding SelectedMedia.Category}" Width="100" Height="50" HorizontalAlignment="Center"/>
+
+                    <ContentControl Content="{Binding SelectedMedia}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+
+    <Window.DataTemplates>
+
+        <DataTemplate DataType="models:Book">
+            <TextBlock Text="{Binding Author}" Width="100" Height="50" HorizontalAlignment="Center"/>
+        </DataTemplate>
+
+        <DataTemplate DataType="models:Game">
+            <TextBlock Text="{Binding Developer}" Width="100" Height="50" HorizontalAlignment="Center"/>
+        </DataTemplate>
+
+    </Window.DataTemplates>
+
+</Window>

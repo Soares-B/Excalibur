@@ -1,6 +1,6 @@
 namespace Excalibur.Models;
 
-internal class Book : Media
+public class Book : Media
 {
     public string? Author { get; private set; }
 

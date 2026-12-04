@@ -1,6 +1,6 @@
 namespace Excalibur.Models;
 
-internal class Game : Media
+public class Game : Media
 {
     public string? Developer { get; private set; }
 

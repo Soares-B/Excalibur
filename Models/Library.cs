@@ -1,47 +1,19 @@
 namespace Excalibur.Models;
+using System.IO;
 
-internal class Library : IDisposable
+public class Library : IDisposable
 {
     private List<Media> Medias = new List<Media>();
-    private Database database = new Database(@"Data\Storage.db");
+    private Database database = new Database(GetDatabasePath());
 
     public Library()
     {
         Medias = database.GetAllMedias();
     }
 
-    public void DisplayList()
+    public IReadOnlyList<Media> AllMedias()
     {
-        if (Medias.Count > 0)
-        {
-            Console.WriteLine("-----------------------------------------------------------------");
-            foreach(Media media in Medias)
-            {
-                Console.Write($"ID: {media.Id} - {media.Name}, lançado em {media.Year} é {media.Category}");
-                switch(media.Category)
-                {
-                    case MediaCategory.Book:
-                        if (media is Book book)
-                        {
-                            Console.Write($" ({book.Author})");
-                        }
-                        break;
-                    case MediaCategory.Game:
-                        if (media is Game game)
-                        {
-                            Console.Write($" ({game.Developer})");
-                        }
-                        break;
-                }
-                Console.WriteLine();
-            }
-            Console.WriteLine("-----------------------------------------------------------------");
-        }
-        else
-        {
-            Console.WriteLine("Nenhuma mídia na lista");
-        }
-        
+        return Medias;
     }
 
     public bool AddMedia(Media media)
@@ -124,6 +96,23 @@ internal class Library : IDisposable
         return mediaModified.modifyInfo(mediaModified, column, data);
     }
 
+    private static string GetDatabasePath()
+{
+    DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);
+
+    while (directory != null)
+    {
+        if (File.Exists(Path.Combine(directory.FullName, "Excalibur.csproj")))
+        {
+            return Path.Combine(directory.FullName, "Data", "Storage.db");
+        }
+
+        directory = directory.Parent;
+    }
+
+    throw new DirectoryNotFoundException("Não foi possível encontrar a raiz do Excalibur.");
+}
+    
     public void Dispose()
     {
         database.Dispose();
