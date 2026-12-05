@@ -48,6 +48,7 @@ internal class Database : IDisposable
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     Name TEXT NOT NULL,
                     Year INTEGER NOT NULL,
+                    Cover TEXT,
                     Category TEXT NOT NULL
                 );
             ";

@@ -1,25 +1,27 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\Excalibur.UI.csproj": {}
+    "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\Excalibur.UI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.csproj": {
+    "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.csproj",
+        "projectUniqueName": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj",
         "projectName": "Excalibur",
-        "projectPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.csproj",
-        "packagesPath": "C:\\Users\\Defesa Civil2\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\obj\\",
+        "projectPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj",
+        "packagesPath": "C:\\Users\\Carla\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Defesa Civil2\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Carla\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -381,22 +383,24 @@
         }
       }
     },
-    "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\Excalibur.UI.csproj": {
+    "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\Excalibur.UI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\Excalibur.UI.csproj",
+        "projectUniqueName": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\Excalibur.UI.csproj",
         "projectName": "Excalibur.UI",
-        "projectPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\Excalibur.UI.csproj",
-        "packagesPath": "C:\\Users\\Defesa Civil2\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\obj\\",
+        "projectPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\Excalibur.UI.csproj",
+        "packagesPath": "C:\\Users\\Carla\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Defesa Civil2\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Carla\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -404,8 +408,8 @@
             "framework": "net11.0",
             "targetAlias": "net11.0",
             "projectReferences": {
-              "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.csproj": {
-                "projectPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.csproj"
+              "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj": {
+                "projectPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj"
               }
             }
           }

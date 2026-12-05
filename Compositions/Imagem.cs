@@ -1,9 +1,15 @@
-namespace Image.compositions;
+namespace Excalibur.Compositions;
 
-class Imagem
+public class Image
 {
-    public string Caminho { get; set; } = "";
-    public int Largura { get; set;}
-    public int Altura { get; set; }
+    public string? Path { get; set; } = "";
+    public int? Width { get; set;}
+    public int? Height { get; set; }
 
+    public Image(string? path = "", int? width = null, int? height = null)
+    {
+        Path = path;
+        Width = width;
+        Height = height;
+    }
 }

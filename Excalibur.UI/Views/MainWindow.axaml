@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:models="using:Excalibur.Models"
+        xmlns:sys="using:System"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Excalibur.UI.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -16,77 +17,11 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <Grid ColumnDefinitions="200,*, 400"
-        RowDefinitions="60,*">
-
-        <TextBlock
-            Grid.Row="0"
-            Grid.Column="0"
-            Grid.ColumnSpan="3"
-            Text="Cabeçalho"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-        />
-
-        <StackPanel
-            Grid.Row="1"
-            Grid.Column="0"
-            Orientation="Vertical"
-            Spacing="10"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-        >
-            <Button Content="Library" Width="100" Height="50" HorizontalAlignment="Center"/>
-            <Button Content="Favorites" Width="100" Height="50" HorizontalAlignment="Center"/>
-            <Button Content="Config" Width="100" Height="50" HorizontalAlignment="Center"/>
-        </StackPanel>
-
-        <ListBox
-            Grid.Row="1"
-            Grid.Column="1"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            ItemsSource="{Binding Medias}"
-            SelectionMode="Single"
-            SelectedItem="{Binding SelectedMedia, Mode=TwoWay}" 
-        >
-            <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="models:Media">
-                    <TextBlock Text="{Binding Name}"/>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-        <Border
-            Grid.Row="1"
-            Grid.Column="2"
-            Background="#cccccc"
-            CornerRadius="10"
-            Padding="10"
-        >
-            <Grid
-                RowDefinitions="2*,3*"
-            >
-                <Image
-                    Source="/Assets/avalonia-logo.ico"
-                    Width="128"
-                    Height="128"
-                    Stretch="UniformToFill"
-                />
-                <StackPanel
-                    Grid.Row="1"
-                    Orientation="Vertical"
-                >
-                    <TextBlock Text="{Binding SelectedMedia.Name}" Width="100" Height="50" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding SelectedMedia.Year}" Width="100" Height="50" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding SelectedMedia.Category}" Width="100" Height="50" HorizontalAlignment="Center"/>
-
-                    <ContentControl Content="{Binding SelectedMedia}" />
-                </StackPanel>
-            </Grid>
-        </Border>
-
-    </Grid>
+<Button Content="Add Media">
+    <ToolTip.Tip>
+        Adicionar uma nova mídia à biblioteca
+    </ToolTip.Tip>
+</Button>
 
     <Window.DataTemplates>
 
