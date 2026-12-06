@@ -9,8 +9,8 @@ build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaPropertyGeneratorIsEnabled = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.2.1
-build_property.AvaloniaPreviewerNetCoreToolPath = C:\Users\Defesa Civil2\.nuget\packages\avalonia\12.2.1\buildTransitive\\..\tools\net8.0\designer\Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\excalibur.ui\Assets\avalonia-logo.ico,C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\excalibur.ui\App.axaml,C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\excalibur.ui\Views\MainWindow.axaml
+build_property.AvaloniaPreviewerNetCoreToolPath = C:\Users\Carla\.nuget\packages\avalonia\12.2.1\buildTransitive\\..\tools\net8.0\designer\Avalonia.Designer.HostApp.dll
+build_property.AvaloniaResourcePaths = C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\Assets\avalonia-logo.ico,C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\App.axaml,C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\Views\MainWindow.axaml
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
@@ -28,14 +28,14 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Excalibur.UI
-build_property.ProjectDir = C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\excalibur.ui\
+build_property.ProjectDir = C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 11.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/Defesa Civil2/Documents/Codes/bruno/excalibur/excalibur.ui/App.axaml]
+[C:/Users/Carla/Documents/Codes/2B/Excalibur/excalibur.ui/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/Defesa Civil2/Documents/Codes/bruno/excalibur/excalibur.ui/Views/MainWindow.axaml]
+[C:/Users/Carla/Documents/Codes/2B/Excalibur/excalibur.ui/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

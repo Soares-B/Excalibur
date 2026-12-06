@@ -8,7 +8,8 @@
     ".NETCoreApp,Version=v11.0": {
       "Excalibur/1.0.0": {
         "dependencies": {
-          "Microsoft.Data.Sqlite": "11.0.0"
+          "Microsoft.Data.Sqlite": "11.0.0",
+          "SixLabors.ImageSharp": "4.1.4"
         },
         "runtime": {
           "Excalibur.dll": {}
@@ -30,6 +31,18 @@
             "assemblyVersion": "11.0.0.0",
             "fileVersion": "11.0.26.53018",
             "localPath": "Microsoft.Data.Sqlite.dll"
+          }
+        }
+      },
+      "SixLabors.ImageSharp/4.1.4": {
+        "dependencies": {
+          "System.IO.Hashing": "8.0.0"
+        },
+        "runtime": {
+          "lib/net8.0/SixLabors.ImageSharp.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.1.4.0",
+            "localPath": "SixLabors.ImageSharp.dll"
           }
         }
       },
@@ -255,6 +268,15 @@
             "localPath": "SQLitePCLRaw.provider.e_sqlite3.dll"
           }
         }
+      },
+      "System.IO.Hashing/8.0.0": {
+        "runtime": {
+          "lib/net8.0/System.IO.Hashing.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.IO.Hashing.dll"
+          }
+        }
       }
     }
   },
@@ -277,6 +299,13 @@
       "sha512": "sha512-aWaF2LDjuFZwE9UsAGRYGNyS48xqaXoKPAjwpJI85fsaM/43s5NTRnl4xtqbTGKq8of2M/W8mo7DJk7v4zzHGQ==",
       "path": "microsoft.data.sqlite.core/11.0.0",
       "hashPath": "microsoft.data.sqlite.core.11.0.0.nupkg.sha512"
+    },
+    "SixLabors.ImageSharp/4.1.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AEqFUiwql3qAwCg9jSRThU7ObOxvLYvAwKtctRuB/bIH/xMf10b2X+sVK5bwSHEafIp1AdDM4l71nzr/EJIcow==",
+      "path": "sixlabors.imagesharp/4.1.4",
+      "hashPath": "sixlabors.imagesharp.4.1.4.nupkg.sha512"
     },
     "SQLite/3.53.4": {
       "type": "package",
@@ -312,6 +341,13 @@
       "sha512": "sha512-um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg==",
       "path": "sqlitepclraw.provider.e_sqlite3/3.0.5",
       "hashPath": "sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg.sha512"
+    },
+    "System.IO.Hashing/8.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ne1843evDugl0md7Fjzy6QjJrzsjh46ZKbhf8GwBXb5f/gw97J4bxMs0NQKifDuThh/f0bZ0e62NPl1jzTuRqA==",
+      "path": "system.io.hashing/8.0.0",
+      "hashPath": "system.io.hashing.8.0.0.nupkg.sha512"
     }
   }
 }

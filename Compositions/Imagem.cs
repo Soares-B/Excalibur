@@ -1,9 +1,28 @@
-namespace Image.compositions;
+namespace Excalibur.Compositions;
+using SixLabors.ImageSharp;
 
-class Imagem
+public class Cover
 {
-    public string Caminho { get; set; } = "";
-    public int Largura { get; set;}
-    public int Altura { get; set; }
+    public string? Path { get; set; } = "";
+    public int? Width { get; set;}
+    public int? Height { get; set; }
 
+    public Cover(string? path = null, int? width = null, int? height = null)
+    {
+        Path = path;
+
+        if (!String.IsNullOrWhiteSpace(path))
+        {
+            using var bitmap = Image.Load(path);
+
+            Width = bitmap.Width;
+            Height = bitmap.Height;
+        }
+        else
+        {
+            Width = width;
+            Height = height;
+        }
+        
+    }
 }

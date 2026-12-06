@@ -1,0 +1,243 @@
+# Guia de controles do Avalonia UI
+
+Anotações dos controles estudados durante a preparação da interface do Excalibur.
+
+## 1. Organização de layout
+
+Controles responsáveis por organizar e posicionar outros elementos.
+
+### Grid
+Organiza elementos em linhas e colunas.
+
+- `RowDefinitions`: define as linhas.
+- `ColumnDefinitions`: define as colunas.
+- `Grid.Row`: posiciona um elemento em uma linha.
+- `Grid.Column`: posiciona um elemento em uma coluna.
+- `Grid.ColumnSpan`: permite ocupar várias colunas.
+- `Grid.RowSpan`: permite ocupar várias linhas.
+
+Tamanhos:
+- `200`: tamanho fixo.
+- `Auto`: ajusta conforme o conteúdo.
+- `*`: ocupa o espaço restante.
+- `2*`: ocupa o dobro do espaço de `*`.
+
+### StackPanel
+Organiza elementos sequencialmente, na vertical ou horizontal.
+
+- `Orientation`: direção (`Vertical` ou `Horizontal`).
+- `Spacing`: espaço entre os elementos.
+
+### DockPanel
+Organiza elementos encostados nas bordas do painel.
+
+- `DockPanel.Dock`: define a posição (`Top`, `Bottom`, `Left`, `Right`).
+- `LastChildFill`: define se o último elemento ocupa o espaço restante.
+
+### WrapPanel
+Organiza elementos sequencialmente, quebrando para a próxima linha ou coluna quando necessário.
+
+- `Orientation`: direção.
+- `ItemWidth`: largura dos elementos.
+- `ItemHeight`: altura dos elementos.
+
+### Canvas
+Permite posicionar elementos usando coordenadas específicas. É semelhante ao `position: absolute` do CSS.
+
+- `Canvas.Left`: distância da esquerda.
+- `Canvas.Top`: distância do topo.
+- `Canvas.Right`: distância da direita.
+- `Canvas.Bottom`: distância da parte inferior.
+
+### Viewbox
+Redimensiona seu conteúdo para caber no espaço disponível.
+
+- `Stretch="Uniform"`: preserva proporções.
+- `Stretch="Fill"`: preenche o espaço, podendo distorcer.
+- `Stretch="UniformToFill"`: preserva proporções, mas pode cortar partes do conteúdo.
+
+### ScrollViewer
+Adiciona barras de rolagem quando o conteúdo ultrapassa o espaço disponível.
+
+### Border
+Cria uma borda ou contêiner visual ao redor de outro elemento.
+
+- `Background`: cor de fundo.
+- `BorderBrush`: cor da borda.
+- `BorderThickness`: espessura da borda.
+- `CornerRadius`: arredondamento dos cantos.
+- `Padding`: espaçamento interno.
+
+## 2. Exibição de conteúdo
+
+### TextBlock
+Exibe textos.
+
+- `Text`: conteúdo textual.
+- `FontSize`: tamanho da fonte.
+- `FontWeight`: peso da fonte.
+
+### Image
+Exibe imagens.
+
+- `Source`: caminho ou origem da imagem.
+- `Width` e `Height`: dimensões.
+- `Stretch`: comportamento de redimensionamento.
+
+Valores comuns de `Stretch`:
+- `None`
+- `Fill`
+- `Uniform`
+- `UniformToFill`
+
+### ContentControl
+Exibe um único conteúdo, que pode ser outro controle ou um objeto. Pode utilizar `DataTemplate` para determinar como apresentar diferentes tipos de objetos.
+
+### DataTemplate
+Define como um objeto ou item de uma coleção será representado visualmente.
+
+É especialmente útil em controles como `ListBox` e `ContentControl`.
+
+## 3. Coleções e estruturas hierárquicas
+
+### ListBox
+Exibe uma coleção de itens que podem ser selecionados.
+
+- `ItemsSource`: coleção de dados.
+- `SelectedItem`: objeto selecionado.
+- `SelectedIndex`: índice do item selecionado.
+- `SelectionMode`: modo de seleção (`Single`, `Multiple` ou `Toggle`).
+
+### TreeView
+Exibe estruturas hierárquicas, como pastas e arquivos.
+
+- `TreeView`: contêiner principal.
+- `TreeViewItem`: representa um elemento, que pode conter outros elementos.
+
+## 4. Interação do usuário
+
+### Button
+Botão utilizado para executar ações.
+
+- `Content`: conteúdo exibido.
+- `Width` e `Height`: dimensões.
+- `Command` ou `Click`: formas de executar uma ação.
+
+### CheckBox
+Permite selecionar ou desmarcar opções independentemente umas das outras.
+
+- `Content`: texto da opção.
+- `IsChecked`: estado da seleção.
+
+### RadioButton
+Permite selecionar uma opção dentro de um grupo.
+
+- `Content`: texto da opção.
+- `GroupName`: identifica o grupo.
+- `IsChecked`: estado da seleção.
+
+### ComboBox
+Exibe uma lista suspensa de opções.
+
+- `ComboBoxItem`: representa uma opção.
+- `SelectedItem`: item selecionado.
+- `SelectedIndex`: índice da opção selecionada.
+
+### Slider
+Permite selecionar um valor dentro de um intervalo.
+
+- `Minimum`: valor mínimo.
+- `Maximum`: valor máximo.
+- `Value`: valor atual.
+- `TickFrequency`: intervalo entre marcações.
+- `IsSnapToTickEnabled`: faz o controle respeitar as marcações.
+
+### NumericUpDown
+Permite inserir valores numéricos, com botões para aumentar e diminuir.
+
+- `Minimum`: valor mínimo.
+- `Maximum`: valor máximo.
+- `Value`: valor atual.
+- `Increment`: intervalo de incremento.
+
+### DatePicker
+Permite selecionar uma data através de um calendário.
+
+- `SelectedDate`: data selecionada.
+- `DisplayDate`: mês exibido inicialmente.
+- `MinYear` e `MaxYear`: limites de ano.
+
+## 5. Organização de interface e navegação
+
+### TabControl
+Cria uma interface dividida em abas.
+
+- `TabControl`: contêiner das abas.
+- `TabItem`: representa uma aba.
+- `Header`: título da aba.
+
+### Expander
+Cria uma seção que pode ser expandida ou recolhida.
+
+- `Header`: título da seção.
+- `IsExpanded`: define se começa aberta ou fechada.
+
+### Menu
+Cria menus tradicionais, geralmente posicionados na parte superior da janela.
+
+- `Menu`: contêiner principal.
+- `MenuItem`: representa uma opção ou submenu.
+- `Header`: texto exibido.
+- `Separator`: separa opções.
+
+### Separator
+Cria uma linha divisória entre elementos.
+
+- `Orientation`: direção (`Horizontal` ou `Vertical`).
+
+## 6. Progresso e informações adicionais
+
+### ProgressBar
+Exibe visualmente o progresso de uma tarefa.
+
+- `Minimum`: valor mínimo.
+- `Maximum`: valor máximo.
+- `Value`: progresso atual.
+- `IsIndeterminate`: ativa uma animação contínua quando o progresso é desconhecido.
+
+### ToolTip
+Exibe uma dica quando o usuário mantém o mouse sobre um elemento.
+
+- `ToolTip.Tip`: conteúdo da dica.
+
+Exemplo:
+`ToolTip.Tip="Adicionar mídia à biblioteca"`
+
+---
+
+## 7. Propriedades gerais importantes
+
+Estas propriedades aparecem em diversos controles:
+
+| Propriedade | Finalidade |
+|---|---|
+| `Width` | Largura |
+| `Height` | Altura |
+| `MinWidth` | Largura mínima |
+| `MinHeight` | Altura mínima |
+| `Margin` | Espaçamento externo |
+| `Padding` | Espaçamento interno, quando suportado |
+| `Background` | Cor de fundo |
+| `HorizontalAlignment` | Alinhamento horizontal |
+| `VerticalAlignment` | Alinhamento vertical |
+| `HorizontalContentAlignment` | Alinhamento horizontal do conteúdo, quando suportado |
+| `VerticalContentAlignment` | Alinhamento vertical do conteúdo, quando suportado |
+
+### Observações
+
+- As dimensões numéricas do Avalonia são medidas em unidades independentes de dispositivo (DIP), não em porcentagens CSS.
+- `Margin` representa o espaço externo; `Padding`, o espaço interno.
+- Os controles podem ser combinados e aninhados.
+- Não é necessário memorizar todas as propriedades. O importante é conhecer a finalidade de cada controle e consultar a documentação quando precisar.
+
+**Objetivo da próxima etapa:** utilizar esses controles para construir a interface visual do Excalibur antes de implementar suas funcionalidades.

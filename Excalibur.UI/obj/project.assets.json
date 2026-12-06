@@ -530,6 +530,25 @@
           }
         }
       },
+      "SixLabors.ImageSharp/4.1.4": {
+        "type": "package",
+        "dependencies": {
+          "System.IO.Hashing": "8.0.0"
+        },
+        "compile": {
+          "lib/net8.0/SixLabors.ImageSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/SixLabors.ImageSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "build/_._": {}
+        }
+      },
       "SkiaSharp/3.119.4": {
         "type": "package",
         "dependencies": {
@@ -845,6 +864,22 @@
           "lib/net8.0/SQLitePCLRaw.provider.e_sqlite3.dll": {}
         }
       },
+      "System.IO.Hashing/8.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/System.IO.Hashing.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/System.IO.Hashing.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
       "Tmds.DBus.Protocol/0.94.1": {
         "type": "package",
         "compile": {
@@ -862,7 +897,8 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v11.0",
         "dependencies": {
-          "Microsoft.Data.Sqlite": "11.0.0"
+          "Microsoft.Data.Sqlite": "11.0.0",
+          "SixLabors.ImageSharp": "4.1.4"
         },
         "compile": {
           "bin/placeholder/Excalibur.dll": {}
@@ -1515,6 +1551,26 @@
         "microsoft.io.recyclablememorystream.nuspec"
       ]
     },
+    "SixLabors.ImageSharp/4.1.4": {
+      "sha512": "AEqFUiwql3qAwCg9jSRThU7ObOxvLYvAwKtctRuB/bIH/xMf10b2X+sVK5bwSHEafIp1AdDM4l71nzr/EJIcow==",
+      "type": "package",
+      "path": "sixlabors.imagesharp/4.1.4",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE",
+        "build/SixLabors.ImageSharp.props",
+        "build/SixLabors.ImageSharp.targets",
+        "build/net472/SixLabors.Licensing.dll",
+        "build/net6.0/SixLabors.Licensing.dll",
+        "build/net8.0/SixLabors.Licensing.dll",
+        "lib/net8.0/SixLabors.ImageSharp.dll",
+        "lib/net8.0/SixLabors.ImageSharp.xml",
+        "sixlabors.imagesharp.128.png",
+        "sixlabors.imagesharp.4.1.4.nupkg.sha512",
+        "sixlabors.imagesharp.nuspec"
+      ]
+    },
     "SkiaSharp/3.119.4": {
       "sha512": "53NOSUZ1Us+91Sm0uCkIivh/k7jOowRErZT2sIWwPFN9mLUvdxnE6rS4sWo4255+Rd2MWUSF+j0NMZHD6Cke+Q==",
       "type": "package",
@@ -1851,6 +1907,36 @@
         "sqlitepclraw.provider.e_sqlite3.nuspec"
       ]
     },
+    "System.IO.Hashing/8.0.0": {
+      "sha512": "ne1843evDugl0md7Fjzy6QjJrzsjh46ZKbhf8GwBXb5f/gw97J4bxMs0NQKifDuThh/f0bZ0e62NPl1jzTuRqA==",
+      "type": "package",
+      "path": "system.io.hashing/8.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/System.IO.Hashing.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/System.IO.Hashing.targets",
+        "lib/net462/System.IO.Hashing.dll",
+        "lib/net462/System.IO.Hashing.xml",
+        "lib/net6.0/System.IO.Hashing.dll",
+        "lib/net6.0/System.IO.Hashing.xml",
+        "lib/net7.0/System.IO.Hashing.dll",
+        "lib/net7.0/System.IO.Hashing.xml",
+        "lib/net8.0/System.IO.Hashing.dll",
+        "lib/net8.0/System.IO.Hashing.xml",
+        "lib/netstandard2.0/System.IO.Hashing.dll",
+        "lib/netstandard2.0/System.IO.Hashing.xml",
+        "system.io.hashing.8.0.0.nupkg.sha512",
+        "system.io.hashing.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
     "Tmds.DBus.Protocol/0.94.1": {
       "sha512": "11YMr7FnAbL83bQmVxlhbIKHvSLxjO81D12Ej0QMSGXMDTxNA9MTOa4MQxx43nv5el/efuPHwzyrj6a5ha2gug==",
       "type": "package",
@@ -1892,24 +1978,26 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Defesa Civil2\\.nuget\\packages\\": {}
+    "C:\\Users\\Carla\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\Excalibur.UI.csproj",
+      "projectUniqueName": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\Excalibur.UI.csproj",
       "projectName": "Excalibur.UI",
-      "projectPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\Excalibur.UI.csproj",
-      "packagesPath": "C:\\Users\\Defesa Civil2\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.UI\\obj\\",
+      "projectPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\Excalibur.UI.csproj",
+      "packagesPath": "C:\\Users\\Carla\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\excalibur.ui\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Defesa Civil2\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\Carla\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net11.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -1917,8 +2005,8 @@
           "framework": "net11.0",
           "targetAlias": "net11.0",
           "projectReferences": {
-            "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.csproj": {
-              "projectPath": "C:\\Users\\Defesa Civil2\\Documents\\Codes\\Bruno\\Excalibur\\Excalibur.csproj"
+            "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj": {
+              "projectPath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj"
             }
           }
         }

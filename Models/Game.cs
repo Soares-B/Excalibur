@@ -4,8 +4,8 @@ public class Game : Media
 {
     public string? Developer { get; private set; }
 
-    public Game(string name, int year, string? developer = null)
-        : base(name, year, MediaCategory.Game)
+    public Game(string name, int year, string? coverPath = null, string? developer = null)
+        : base(name, year, MediaCategory.Game, coverPath)
     {
         Developer = developer;
     }

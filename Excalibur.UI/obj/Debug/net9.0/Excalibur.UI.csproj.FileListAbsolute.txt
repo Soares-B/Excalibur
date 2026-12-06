@@ -1,0 +1,7 @@
+C:\Users\Carla\Documents\Codes\2B\Excalibur\Excalibur.Ui\obj\Debug\net9.0\Excalibur.UI.csproj.AssemblyReference.cache
+C:\Users\Carla\Documents\Codes\2B\Excalibur\Excalibur.Ui\obj\Debug\net9.0\Avalonia\Resources.Inputs.cache
+C:\Users\Carla\Documents\Codes\2B\Excalibur\Excalibur.Ui\obj\Debug\net9.0\Avalonia\resources
+C:\Users\Carla\Documents\Codes\2B\Excalibur\Excalibur.Ui\obj\Debug\net9.0\Excalibur.UI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Carla\Documents\Codes\2B\Excalibur\Excalibur.Ui\obj\Debug\net9.0\Excalibur.UI.AssemblyInfoInputs.cache
+C:\Users\Carla\Documents\Codes\2B\Excalibur\Excalibur.Ui\obj\Debug\net9.0\Excalibur.UI.AssemblyInfo.cs
+C:\Users\Carla\Documents\Codes\2B\Excalibur\Excalibur.Ui\obj\Debug\net9.0\Excalibur.UI.csproj.CoreCompileInputs.cache
