@@ -44,6 +44,7 @@ C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\Micro
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\Microsoft.Win32.Registry.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\mscorlib.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\netstandard.dll
+C:\Users\Carla\.nuget\packages\sixlabors.imagesharp\4.1.4\lib\net8.0\SixLabors.ImageSharp.dll
 C:\Users\Carla\.nuget\packages\skiasharp\3.119.4\ref\net10.0\SkiaSharp.dll
 C:\Users\Carla\.nuget\packages\sqlitepclraw.config.e_sqlite3\3.0.5\lib\net8.0\SQLitePCLRaw.batteries_v2.dll
 C:\Users\Carla\.nuget\packages\sqlitepclraw.core\3.0.5\lib\net8.0\SQLitePCLRaw.core.dll
@@ -96,6 +97,7 @@ C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\Syste
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.FileSystem.DriveInfo.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.FileSystem.Primitives.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.FileSystem.Watcher.dll
+C:\Users\Carla\.nuget\packages\system.io.hashing\8.0.0\lib\net8.0\System.IO.Hashing.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.IsolatedStorage.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.MemoryMappedFiles.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.Pipelines.dll

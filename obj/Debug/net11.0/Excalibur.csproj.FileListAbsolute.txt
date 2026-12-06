@@ -50,6 +50,14 @@ C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\obj\Debug\net11.0\refint\
 C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\obj\Debug\net11.0\Excalibur.pdb
 C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\obj\Debug\net11.0\Excalibur.genruntimeconfig.cache
 C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\obj\Debug\net11.0\ref\Excalibur.dll
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.csproj.AssemblyReference.cache
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.AssemblyInfoInputs.cache
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.AssemblyInfo.cs
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.csproj.CoreCompileInputs.cache
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.dll
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\refint\Excalibur.dll
+C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.pdb
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\Excalibur.exe
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\Excalibur.deps.json
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\Excalibur.runtimeconfig.json
@@ -57,9 +65,11 @@ C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\Excalibur.runtimec
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\Excalibur.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\Excalibur.pdb
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\Microsoft.Data.Sqlite.dll
+C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\SixLabors.ImageSharp.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\SQLitePCLRaw.batteries_v2.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\SQLitePCLRaw.core.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\System.IO.Hashing.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\runtimes\android-arm\native\libe_sqlite3.so
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\runtimes\android-arm64\native\libe_sqlite3.so
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\runtimes\android-x64\native\libe_sqlite3.so
@@ -90,14 +100,6 @@ C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\runtimes\osx-x64\n
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\runtimes\win-arm64\native\e_sqlite3.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\bin\Debug\net11.0\runtimes\win-x86\native\e_sqlite3.dll
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.csproj.AssemblyReference.cache
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.AssemblyInfoInputs.cache
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.AssemblyInfo.cs
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.csproj.CoreCompileInputs.cache
 C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.csproj.Up2Date
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.dll
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\refint\Excalibur.dll
-C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.pdb
 C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\Excalibur.genruntimeconfig.cache
 C:\Users\Carla\Documents\Codes\2B\Excalibur\obj\Debug\net11.0\ref\Excalibur.dll

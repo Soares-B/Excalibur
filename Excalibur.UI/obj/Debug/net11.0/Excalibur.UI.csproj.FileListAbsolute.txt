@@ -169,10 +169,12 @@ C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\HarfB
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\MicroCom.Runtime.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\Microsoft.Data.Sqlite.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\SixLabors.ImageSharp.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\SkiaSharp.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\SQLitePCLRaw.batteries_v2.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\SQLitePCLRaw.core.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\System.IO.Hashing.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\Tmds.DBus.Protocol.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\runtimes\win-arm64\native\av_libglesv2.dll
 C:\Users\Carla\Documents\Codes\2B\Excalibur\excalibur.ui\bin\Debug\net11.0\runtimes\win-x64\native\av_libglesv2.dll

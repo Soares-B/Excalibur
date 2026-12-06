@@ -1,16 +1,18 @@
 {
   "version": 2,
-  "dgSpecHash": "Q2JonC5iNXI=",
+  "dgSpecHash": "7Z2mhup3MV4=",
   "success": true,
   "projectFilePath": "C:\\Users\\Carla\\Documents\\Codes\\2B\\Excalibur\\Excalibur.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Carla\\.nuget\\packages\\microsoft.data.sqlite\\11.0.0\\microsoft.data.sqlite.11.0.0.nupkg.sha512",
     "C:\\Users\\Carla\\.nuget\\packages\\microsoft.data.sqlite.core\\11.0.0\\microsoft.data.sqlite.core.11.0.0.nupkg.sha512",
+    "C:\\Users\\Carla\\.nuget\\packages\\sixlabors.imagesharp\\4.1.4\\sixlabors.imagesharp.4.1.4.nupkg.sha512",
     "C:\\Users\\Carla\\.nuget\\packages\\sqlite\\3.53.4\\sqlite.3.53.4.nupkg.sha512",
     "C:\\Users\\Carla\\.nuget\\packages\\sqlitepclraw.bundle_e_sqlite3\\3.0.5\\sqlitepclraw.bundle_e_sqlite3.3.0.5.nupkg.sha512",
     "C:\\Users\\Carla\\.nuget\\packages\\sqlitepclraw.config.e_sqlite3\\3.0.5\\sqlitepclraw.config.e_sqlite3.3.0.5.nupkg.sha512",
     "C:\\Users\\Carla\\.nuget\\packages\\sqlitepclraw.core\\3.0.5\\sqlitepclraw.core.3.0.5.nupkg.sha512",
-    "C:\\Users\\Carla\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\3.0.5\\sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg.sha512"
+    "C:\\Users\\Carla\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\3.0.5\\sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg.sha512",
+    "C:\\Users\\Carla\\.nuget\\packages\\system.io.hashing\\8.0.0\\system.io.hashing.8.0.0.nupkg.sha512"
   ],
   "logs": []
 }
