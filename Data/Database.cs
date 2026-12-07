@@ -81,7 +81,7 @@ internal class Database : IDisposable
         }
     }
 
-    public long MainTables(Media media)
+    public long MainTables(Media media, string MediaPath)
     {
         using var transaction = connection.BeginTransaction();
         using var command = connection.CreateCommand();
@@ -91,11 +91,13 @@ internal class Database : IDisposable
         try
         {
             command.CommandText = @"
-                INSERT INTO Medias (Name, Year, Category)
-                VALUES ($name, $year, $category);
+                INSERT INTO Medias (Name, Year, MediaPath, CoverPath, Category)
+                VALUES ($name, $year, $mediaPath, $coverPath, $category);
             ";
             command.Parameters.AddWithValue("$name", media.Name);
             command.Parameters.AddWithValue("$year", media.Year);
+            command.Parameters.AddWithValue("$mediaPath", MediaPath);
+            command.Parameters.AddWithValue("$coverPath", media.Cover ?? (object)DBNull.Value);
             command.Parameters.AddWithValue("$category", media.Category.ToString());
 
             command.ExecuteNonQuery();
@@ -154,9 +156,9 @@ internal class Database : IDisposable
        
     }
 
-    public long AddMediaDB(Media media)
+    public long AddMediaDB(Media media, string MediaPath)
     {
-        long id = MainTables(media); 
+        long id = MainTables(media, MediaPath); 
         return id;
         
     }
