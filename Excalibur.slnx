@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Excalibur.csproj" />
+  <Project Path="Excalibur.UI/Excalibur.UI.csproj" />
+</Solution>

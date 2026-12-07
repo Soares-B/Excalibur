@@ -23,7 +23,7 @@ C:\Users\Defesa Civil2\.nuget\packages\avalonia.win32\12.2.1\lib\net10.0\Avaloni
 C:\Users\Defesa Civil2\.nuget\packages\avalonia.x11\12.2.1\lib\net10.0\Avalonia.X11.dll
 C:\Users\Defesa Civil2\.nuget\packages\avaloniaui.diagnosticssupport\2.2.3\lib\net10.0\AvaloniaUI.DiagnosticsSupport.Avalonia.dll
 C:\Users\Defesa Civil2\.nuget\packages\communitytoolkit.mvvm\8.4.2\lib\net8.0\CommunityToolkit.Mvvm.dll
-c:\Users\Defesa Civil2\Documents\Codes\Bruno\Excalibur\obj\Debug\net11.0\ref\Excalibur.dll
+C:\Users\Defesa Civil2\Documents\Codes\bruno\excalibur\obj\Debug\net11.0\ref\Excalibur.dll
 C:\Users\Defesa Civil2\.nuget\packages\harfbuzzsharp\8.3.1.3\lib\net8.0\HarfBuzzSharp.dll
 C:\Users\Defesa Civil2\.nuget\packages\microcom.runtime\0.11.7\lib\net8.0\MicroCom.Runtime.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\Microsoft.CSharp.dll
@@ -44,6 +44,7 @@ C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\Micro
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\Microsoft.Win32.Registry.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\mscorlib.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\netstandard.dll
+C:\Users\Defesa Civil2\.nuget\packages\sixlabors.imagesharp\4.1.4\lib\net8.0\SixLabors.ImageSharp.dll
 C:\Users\Defesa Civil2\.nuget\packages\skiasharp\3.119.4\ref\net10.0\SkiaSharp.dll
 C:\Users\Defesa Civil2\.nuget\packages\sqlitepclraw.config.e_sqlite3\3.0.5\lib\net8.0\SQLitePCLRaw.batteries_v2.dll
 C:\Users\Defesa Civil2\.nuget\packages\sqlitepclraw.core\3.0.5\lib\net8.0\SQLitePCLRaw.core.dll
@@ -96,6 +97,7 @@ C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\Syste
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.FileSystem.DriveInfo.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.FileSystem.Primitives.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.FileSystem.Watcher.dll
+C:\Users\Defesa Civil2\.nuget\packages\system.io.hashing\8.0.0\lib\net8.0\System.IO.Hashing.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.IsolatedStorage.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.MemoryMappedFiles.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0\ref\net11.0\System.IO.Pipelines.dll

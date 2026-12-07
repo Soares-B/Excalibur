@@ -48,6 +48,8 @@ internal class Database : IDisposable
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     Name TEXT NOT NULL,
                     Year INTEGER NOT NULL,
+                    MediaPath TEXT NOT NULL,
+                    CoverPath TEXT,
                     Category TEXT NOT NULL
                 );
             ";
@@ -235,6 +237,7 @@ internal class Database : IDisposable
             string name = reader.GetString(reader.GetOrdinal("Name"));
             int year = reader.GetInt32(reader.GetOrdinal("Year"));
             string category = reader.GetString(reader.GetOrdinal("Category"));
+            string? coverPath = reader.IsDBNull(reader.GetOrdinal("CoverPath")) ? null : reader.GetString(reader.GetOrdinal("CoverPath"));
             string? author = reader.IsDBNull(reader.GetOrdinal("Author")) ? null : reader.GetString(reader.GetOrdinal("Author"));
             string? developer = reader.IsDBNull(reader.GetOrdinal("Developer")) ? null : reader.GetString(reader.GetOrdinal("Developer"));
 
@@ -242,14 +245,14 @@ internal class Database : IDisposable
             {
                 case "Book":
                     {
-                        Book book = new Book(name, year, author);
+                        Book book = new Book(name, year, coverPath, author);
                         book.InsertID(id);
                         DBMedias.Add(book);
                         break;
                     }
                 case "Game":
                     {                       
-                        Game game = new Game(name, year, developer);
+                        Game game = new Game(name, year, coverPath, developer);
                         game.InsertID(id);
                         DBMedias.Add(game);
                         break;

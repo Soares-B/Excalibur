@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Excalibur.UI.Views.AddMediaWindow"
+        Title="Add Media"
+        Width="700"
+        Height="350"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        >
+
+
+    <Grid ColumnDefinitions="1*,1*" RowDefinitions="1*,1*,1*"
+          RowSpacing="15"
+          ColumnSpacing="20"
+          Margin="10,40,10,10"
+          >
+
+        <StackPanel Grid.Row="0" Grid.Column="0" Height="65" >
+            <TextBlock Text="Name*"/>
+            <TextBox Height="40" Name="NameBox" />
+        </StackPanel>
+
+
+        <StackPanel Grid.Row="0" Grid.Column="1" Height="65" >
+            <TextBlock Text="Year*"/>
+            <TextBox Height="40" Name="YearBox"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Height="65" >
+            <TextBlock Text="Location*"/>
+            <Button Width="330" Height="40" Click="MediaOpenStorage"
+                    x:Name="LocationButton"
+                    VerticalContentAlignment="Center" FontSize="12"
+                    Content=""
+                    />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Height="65" >
+            <TextBlock Text="Cover"/>
+            <Button Width="330" Height="40" Click="CoverOpenStorage"
+                    x:Name="CoverButton"
+                    VerticalContentAlignment="Center" FontSize="12"
+                    Content=""
+                    />
+        </StackPanel>
+
+        <Button Grid.Row="2" Grid.Column="0"
+                Content="Cancel" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                Width="215" Height="40" CornerRadius="5"
+                HorizontalAlignment="Center"
+                Click="Cancel"
+                />
+
+        <Button Grid.Row="2" Grid.Column="1"
+                Content="Add" HorizontalContentAlignment="Center"    VerticalContentAlignment="Center"
+                Width="215" Height="40" CornerRadius="5" HorizontalAlignment="Center"
+                Click="AddMedia"
+                />
+
+    </Grid>
+
+</Window>

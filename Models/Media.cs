@@ -1,13 +1,15 @@
 namespace Excalibur.Models;
+using Excalibur.Compositions;
 
 public class Media
 {
     public string Name { get; private set; }
     public int Year { get; private set; }
     public long Id { get; private set;}
+    public Cover Cover { get; private set; }
     public MediaCategory Category { get; private set; }
 
-    public Media(string name, int year, MediaCategory category)
+    public Media(string name, int year, MediaCategory category, string? coverPath = null)
     {
         Name = name;
 
@@ -20,6 +22,7 @@ public class Media
         }
 
         Category = category;
+        Cover = new Cover(coverPath);
     }
 
     public void DisplayInfo()

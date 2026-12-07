@@ -3,12 +3,11 @@
         xmlns:vm="using:Excalibur.UI.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:models="using:Excalibur.Models"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Excalibur.UI.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Excalibur">
+        Title="Excalibur.UI">
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
@@ -16,88 +15,79 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <Grid ColumnDefinitions="200,*, 400"
-        RowDefinitions="60,*">
+    <Grid RowDefinitions="1*,9*" ColumnDefinitions="200, *, 300">
 
-        <TextBlock
-            Grid.Row="0"
-            Grid.Column="0"
-            Grid.ColumnSpan="3"
-            Text="Cabeçalho"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-        />
-
-        <StackPanel
-            Grid.Row="1"
-            Grid.Column="0"
-            Orientation="Vertical"
-            Spacing="10"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
+        <StackPanel Grid.Row="0" Grid.Column="1"
+            Background="#888"
+            Orientation="Horizontal"
         >
-            <Button Content="Library" Width="100" Height="50" HorizontalAlignment="Center"/>
-            <Button Content="Favorites" Width="100" Height="50" HorizontalAlignment="Center"/>
-            <Button Content="Config" Width="100" Height="50" HorizontalAlignment="Center"/>
+            <TextBox
+                Width="500"
+                Height="40"
+            >
+
+            </TextBox>
         </StackPanel>
 
-        <ListBox
-            Grid.Row="1"
-            Grid.Column="1"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            ItemsSource="{Binding Medias}"
-            SelectionMode="Single"
-            SelectedItem="{Binding SelectedMedia, Mode=TwoWay}" 
+        <TabControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+            Background="#666"
+            TabStripPlacement="Left"            
         >
-            <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="models:Media">
-                    <TextBlock Text="{Binding Name}"/>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
 
-        <Border
-            Grid.Row="1"
-            Grid.Column="2"
-            Background="#cccccc"
-            CornerRadius="10"
-            Padding="10"
-        >
-            <Grid
-                RowDefinitions="2*,3*"
+            <TabItem Header="Library"
+                Width="200"
             >
-                <Image
-                    Source="/Assets/avalonia-logo.ico"
-                    Width="128"
-                    Height="128"
-                    Stretch="UniformToFill"
-                />
-                <StackPanel
-                    Grid.Row="1"
-                    Orientation="Vertical"
-                >
-                    <TextBlock Text="{Binding SelectedMedia.Name}" Width="100" Height="50" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding SelectedMedia.Year}" Width="100" Height="50" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding SelectedMedia.Category}" Width="100" Height="50" HorizontalAlignment="Center"/>
+                <Grid>
+                    <ScrollViewer
+                        IsVisible="{Binding HasMedia}"
+                    >
+                        <ItemsControl ItemsSource="{Binding Medias}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="150"
+                                            Height="200"
+                                            Background="#888"
+                                            Margin="5"
+                                            CornerRadius="5">
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
 
-                    <ContentControl Content="{Binding SelectedMedia}" />
-                </StackPanel>
-            </Grid>
-        </Border>
+                    <Button Content="Add Media"
+                        IsVisible="{Binding HasNoMedia}"
+                        HorizontalAlignment="Center"
+                        Click="AddMedia_Click"
+                    />
+                </Grid>
+            </TabItem>
 
+            <TabItem Header="Collections"
+                     
+            >
+
+            </TabItem>
+
+            <TabItem Header="Config"
+                     
+            >
+
+            </TabItem>
+
+        </TabControl>
+
+        <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="2"
+            Background="#ccc"
+        >
+
+        </StackPanel>
     </Grid>
-
-    <Window.DataTemplates>
-
-        <DataTemplate DataType="models:Book">
-            <TextBlock Text="{Binding Author}" Width="100" Height="50" HorizontalAlignment="Center"/>
-        </DataTemplate>
-
-        <DataTemplate DataType="models:Game">
-            <TextBlock Text="{Binding Developer}" Width="100" Height="50" HorizontalAlignment="Center"/>
-        </DataTemplate>
-
-    </Window.DataTemplates>
 
 </Window>

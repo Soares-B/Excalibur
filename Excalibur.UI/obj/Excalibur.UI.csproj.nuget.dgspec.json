@@ -49,6 +49,10 @@
             "Microsoft.Data.Sqlite": {
               "target": "Package",
               "version": "[11.0.0, )"
+            },
+            "SixLabors.ImageSharp": {
+              "target": "Package",
+              "version": "[4.1.4, )"
             }
           },
           "imports": [
