@@ -16,7 +16,7 @@ public class Library : IDisposable
         return Medias;
     }
 
-    public bool AddMedia(Media media)
+    public bool AddMedia(Media media, string MediaPath)
     {
         if (media == null)
         {
@@ -24,7 +24,7 @@ public class Library : IDisposable
             return false;
         }
 
-        long id = database.AddMediaDB(media);
+        long id = database.AddMediaDB(media, MediaPath);
 
         if (id < 0)
         {

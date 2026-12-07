@@ -70,7 +70,7 @@ public partial class AddMediaWindow : Window
         {
             case ".epub":
                 {
-                    library.AddMedia(new Book(MediaName, MediaYear, CoverFiles[0].Path.LocalPath));
+                    library.AddMedia(new Book(MediaName, MediaYear, CoverFiles[0].Path.LocalPath), MediaFiles[0].Path.LocalPath);
                     break;
                 }
         }
