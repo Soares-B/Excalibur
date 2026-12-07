@@ -49,10 +49,16 @@ public partial class AddMediaWindow : Window
     private void AddMedia(object? sender, RoutedEventArgs e)
     {
         MediaName = NameBox.Text ?? string.Empty;
-        MediaYear = int.TryParse(YearBox.Text, out int year) ? year : 0;
+        if (string.IsNullOrWhiteSpace(YearBox.Text))
+        {
+            MediaYear = 0;
+        }
+        else
+        {
+            MediaYear = int.TryParse(YearBox.Text, out int year) ? year : 0;
+        }
 
         if (string.IsNullOrWhiteSpace(MediaName) ||
-            MediaYear <= 0 ||
             MediaFiles == null || MediaFiles.Count == 0)
             return;
 
