@@ -25,21 +25,23 @@ public partial class AddMediaWindow : Window
 
     private async void MediaOpenStorage(object? sender, RoutedEventArgs e)
     {
-        MediaFiles = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions());
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions());
+        MediaFiles = files;
 
-        if (MediaFiles.Count > 0)
+        if (files.Count > 0)
         {
-            LocationButton.Content = MediaFiles[0].Path.LocalPath;
-            MediaExtension = Path.GetExtension(MediaFiles[0].Path.LocalPath);
+            LocationButton.Content = files[0].Path.LocalPath;
+            MediaExtension = Path.GetExtension(files[0].Path.LocalPath);
         }
     }
 
     private async void CoverOpenStorage(object? sender, RoutedEventArgs e)
     {
-        CoverFiles = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions());
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions());
+        CoverFiles = files;
 
-        if (CoverFiles.Count > 0)
-            CoverButton.Content = CoverFiles[0].Path.LocalPath;
+        if (files.Count > 0)
+            CoverButton.Content = files[0].Path.LocalPath;
     }
 
     private void Cancel(object? sender, RoutedEventArgs e) => Close();
