@@ -20,11 +20,11 @@
 		<converters:PathToBitmapConverter x:Key="PathToBitmap"/>
 	</Window.Resources>
 
-    <Grid RowDefinitions="1*,9*" ColumnDefinitions="200, *, 300">
+    <Grid RowDefinitions="1*,9*" ColumnDefinitions="200, *">
 
         <StackPanel Grid.Row="0" Grid.Column="1"
-            Background="#888"
             Orientation="Horizontal"
+			Spacing="10"
         >
             <TextBox
                 Width="500"
@@ -32,10 +32,17 @@
             >
 
             </TextBox>
+			
+			<Button 
+				Height="40"
+				Content="Add Media"
+				HorizontalContentAlignment="Center"
+				VerticalContentAlignment="Center"
+				Click="AddMedia_Click"
+            />
         </StackPanel>
-
-        <TabControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-            Background="#666"
+       
+		<TabControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
             TabStripPlacement="Left"            
         >
 
@@ -61,11 +68,12 @@
                                             Height="200"
                                             Background="#888"
                                             Margin="5"
-                                            CornerRadius="5">
+                                            CornerRadius="5"
+											ClipToBounds="True"
+										>
 										<Grid>
 											<Image
-												Width="150"
-                                                Height="200"												
+                                                Stretch="UniformToFill"											
 												Source="{Binding Cover.Path, Converter={StaticResource PathToBitmap}}"
 												IsVisible="{Binding HasCover}"
                                             />
@@ -83,20 +91,20 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
-
-                    <Button Content="Add Media"
-                        IsVisible="{Binding HasNoMedia}"
-                        HorizontalAlignment="Center"
-                        Click="AddMedia_Click"
-                    />
                 </Grid>
             </TabItem>
 
-            <TabItem Header="Collections"
+            <TabItem Header="In Progress"
                      
             >
 
             </TabItem>
+
+			<TabItem Header="Collections"
+                     
+            >
+
+			</TabItem>
 
             <TabItem Header="Config"
                      
@@ -105,12 +113,6 @@
             </TabItem>
 
         </TabControl>
-
-        <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="2"
-            Background="#ccc"
-        >
-
-        </StackPanel>
     </Grid>
 
 </Window>
