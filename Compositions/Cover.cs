@@ -1,10 +1,11 @@
-namespace Excalibur.Compositions;
+﻿namespace Excalibur.Compositions;
+
 using SixLabors.ImageSharp;
 
 public class Cover
 {
     public string? Path { get; set; } = "";
-    public int? Width { get; set;}
+    public int? Width { get; set; }
     public int? Height { get; set; }
 
     public Cover(string? path = null, int? width = null, int? height = null)
@@ -23,6 +24,6 @@ public class Cover
             Width = width;
             Height = height;
         }
-        
+
     }
 }
