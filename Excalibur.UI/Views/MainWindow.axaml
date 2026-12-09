@@ -8,9 +8,11 @@
 		xmlns:converters="using:Excalibur.UI.Converters"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Excalibur.UI">
+        Title="Excalibur"
+		>
+	    
 
-    <Design.DataContext>
+	<Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
@@ -20,35 +22,12 @@
 		<converters:PathToBitmapConverter x:Key="PathToBitmap"/>
 	</Window.Resources>
 
-    <Grid RowDefinitions="1*,9*" ColumnDefinitions="200, *">
 
-        <StackPanel Grid.Row="0" Grid.Column="1"
-            Orientation="Horizontal"
-			Spacing="10"
-        >
-            <TextBox
-                Width="500"
-                Height="40"
-            >
-
-            </TextBox>
-			
-			<Button 
-				Height="40"
-				Content="Add Media"
-				HorizontalContentAlignment="Center"
-				VerticalContentAlignment="Center"
-				Click="AddMedia_Click"
-            />
-        </StackPanel>
        
-		<TabControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-            TabStripPlacement="Left"            
-        >
+		<TabControl HorizontalAlignment="Center" Margin="0,0,0,10">
 
-            <TabItem Header="Library"
-                Width="200"
-            >
+            <TabItem Header="Library">
+				
                 <Grid>
                     <ScrollViewer
                         IsVisible="{Binding HasMedia}"
@@ -64,18 +43,20 @@
                             <ItemsControl.ItemTemplate>
 								
                                 <DataTemplate>
-                                    <Border Width="150"
+                                    <Border Classes="MediaItem"
+										    Width="150"
                                             Height="200"
                                             Background="#888"
                                             Margin="5"
                                             CornerRadius="5"
 											ClipToBounds="True"
-										>
+									>
 										<Grid>
 											<Image
                                                 Stretch="UniformToFill"											
 												Source="{Binding Cover.Path, Converter={StaticResource PathToBitmap}}"
 												IsVisible="{Binding HasCover}"
+												
                                             />
 
 											<TextBlock
@@ -113,6 +94,17 @@
             </TabItem>
 
         </TabControl>
-    </Grid>
+
+	<Window.Styles>
+
+		<Style Selector="Border.MediaItem">
+
+			<Style Selector="^:pointerover">
+				<Setter Property="Cursor" Value="Hand" />
+				
+			</Style>
+		</Style>
+		
+	</Window.Styles>
 
 </Window>

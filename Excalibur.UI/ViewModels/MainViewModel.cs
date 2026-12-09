@@ -20,6 +20,8 @@ public partial class MainViewModel : ViewModelBase
     public bool HasMedia => Medias.Count > 0;
     public bool HasNoMedia => !HasMedia;
 
+    public Theme Themes = new Theme();
+
     public MainViewModel()
     {
         RefreshMedias();
