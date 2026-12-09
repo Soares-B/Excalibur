@@ -24,7 +24,6 @@ internal class Database : IDisposable
             connection.Dispose();
             throw;
         }
-        
     }
 
     public void DBOpen()
@@ -73,23 +72,21 @@ internal class Database : IDisposable
             ";
             command.ExecuteNonQuery();
             transaction.Commit();
-            
         }
         catch
         {
             transaction.Rollback();
+            throw;
         }
     }
 
     public long MainTables(Media media, string MediaPath)
     {
         using var transaction = connection.BeginTransaction();
-        using var command = connection.CreateCommand();
-
-        command.Transaction = transaction;
-
         try
         {
+            using var command = connection.CreateCommand();
+            command.Transaction = transaction;
             command.CommandText = @"
                 INSERT INTO Medias (Name, Year, MediaPath, CoverPath, Category)
                 VALUES ($name, $year, $mediaPath, $coverPath, $category);
@@ -97,54 +94,47 @@ internal class Database : IDisposable
             command.Parameters.AddWithValue("$name", media.Name);
             command.Parameters.AddWithValue("$year", media.Year);
             command.Parameters.AddWithValue("$mediaPath", MediaPath);
-            command.Parameters.AddWithValue("$coverPath", media.Cover ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("$coverPath", (object?)media.Cover.Path ?? DBNull.Value);
             command.Parameters.AddWithValue("$category", media.Category.ToString());
-
             command.ExecuteNonQuery();
+
             command.CommandText = "SELECT last_insert_rowid()";
-            long mediaID = (long)command.ExecuteScalar();
+            long mediaID = (long)command.ExecuteScalar()!;
 
-            switch (media.Category.ToString())
+            switch (media)
             {
-                case "Book":
-                {
-                    using var insertCommand = connection.CreateCommand();
-
-                    insertCommand.CommandText = @"
-                        INSERT INTO Books (MediaID, Author)
-                        VALUES ($id, $author);
-                    ";
-                    insertCommand.Parameters.AddWithValue("$id", mediaID);
-                    if (media is Book book)
+                case Book book:
+                    using (var insertCommand = connection.CreateCommand())
                     {
+                        insertCommand.Transaction = transaction;
+                        insertCommand.CommandText = @"
+                            INSERT INTO Books (MediaID, Author)
+                            VALUES ($id, $author);
+                        ";
+                        insertCommand.Parameters.AddWithValue("$id", mediaID);
                         insertCommand.Parameters.AddWithValue("$author", (object?)book.Author ?? DBNull.Value);
+                        insertCommand.ExecuteNonQuery();
                     }
-                    insertCommand.ExecuteNonQuery();
                     break;
-                }
-                    
-                case "Game":
-                {
-                    using var insertCommand = connection.CreateCommand();
-                    insertCommand.Transaction = transaction;
 
-                    insertCommand.CommandText = @"
-                        INSERT INTO Games (MediaID, Developer)
-                        VALUES ($id, $developer);
-                    ";
-                    insertCommand.Parameters.AddWithValue("$id", mediaID);
-                    if (media is Game game)
+                case Game game:
+                    using (var insertCommand = connection.CreateCommand())
                     {
+                        insertCommand.Transaction = transaction;
+                        insertCommand.CommandText = @"
+                            INSERT INTO Games (MediaID, Developer)
+                            VALUES ($id, $developer);
+                        ";
+                        insertCommand.Parameters.AddWithValue("$id", mediaID);
                         insertCommand.Parameters.AddWithValue("$developer", (object?)game.Developer ?? DBNull.Value);
+                        insertCommand.ExecuteNonQuery();
                     }
-                    insertCommand.ExecuteNonQuery();
-                    break;
-                }
-                default:
-                    Console.WriteLine("Not a known category of file");
                     break;
 
+                default:
+                    throw new NotSupportedException($"Categoria não suportada: {media.Category}");
             }
+
             transaction.Commit();
             return mediaID;
         }
@@ -153,86 +143,67 @@ internal class Database : IDisposable
             transaction.Rollback();
             return -1;
         }
-       
     }
 
-    public long AddMediaDB(Media media, string MediaPath)
-    {
-        long id = MainTables(media, MediaPath); 
-        return id;
-        
-    }
+    public long AddMediaDB(Media media, string MediaPath) => MainTables(media, MediaPath);
 
     public bool RemoveMediaDB(long id)
     {
         using var command = connection.CreateCommand();
-
-        command.CommandText = @"
-            DELETE FROM Medias
-            WHERE Id = $id
-        ";
+        command.CommandText = "DELETE FROM Medias WHERE Id = $id;";
         command.Parameters.AddWithValue("$id", id);
-
-        int rowsAffected = command.ExecuteNonQuery();
-
-        return rowsAffected > 0;
+        return command.ExecuteNonQuery() > 0;
     }
 
     public bool ModifyInfoDB(long id, string column, string data)
     {
         using var command = connection.CreateCommand();
 
-        if(column == "Name" || column == "Year" || column == "Category")
+        if (column == "Name" || column == "Year" || column == "Category")
         {
             command.CommandText = $@"
                 UPDATE Medias
                 SET {column} = $data
                 WHERE Id = $id;
             ";
-            command.Parameters.AddWithValue("$data", data);
-            command.Parameters.AddWithValue("$id", id);
-
-        }else if(column == "Author")
+        }
+        else if (column == "Author")
         {
             command.CommandText = $@"
                 UPDATE Books
                 SET {column} = $data
                 WHERE MediaID = $id;
             ";
-            command.Parameters.AddWithValue("$data", data);
-            command.Parameters.AddWithValue("$id", id);
-
-        }else if(column == "Developer")
+        }
+        else if (column == "Developer")
         {
             command.CommandText = $@"
                 UPDATE Games
                 SET {column} = $data
                 WHERE MediaID = $id;
             ";
-            command.Parameters.AddWithValue("$data", data);
-            command.Parameters.AddWithValue("$id", id);
-
+        }
+        else
+        {
+            return false;
         }
 
-        int rowsAffected = command.ExecuteNonQuery();
-
-        return rowsAffected > 0;
-    }   
+        command.Parameters.AddWithValue("$data", data);
+        command.Parameters.AddWithValue("$id", id);
+        return command.ExecuteNonQuery() > 0;
+    }
 
     public List<Media> GetAllMedias()
     {
         List<Media> DBMedias = new List<Media>();
         using var command = connection.CreateCommand();
-
         command.CommandText = @"
             SELECT * FROM Medias
             LEFT JOIN Books ON Medias.Id = Books.MediaID
             LEFT JOIN Games ON Medias.Id = Games.MediaID
         ";
 
-
         using var reader = command.ExecuteReader();
-
         while (reader.Read())
         {
             int id = reader.GetInt32(reader.GetOrdinal("Id"));
@@ -246,31 +217,20 @@ internal class Database : IDisposable
             switch (category)
             {
                 case "Book":
-                    {
-                        Book book = new Book(name, year, coverPath, author);
-                        book.InsertID(id);
-                        DBMedias.Add(book);
-                        break;
-                    }
+                    var book = new Book(name, year, coverPath, author);
+                    book.InsertID(id);
+                    DBMedias.Add(book);
+                    break;
                 case "Game":
-                    {                       
-                        Game game = new Game(name, year, coverPath, developer);
-                        game.InsertID(id);
-                        DBMedias.Add(game);
-                        break;
-                    }
-                default:
+                    var game = new Game(name, year, coverPath, developer);
+                    game.InsertID(id);
+                    DBMedias.Add(game);
                     break;
             }
         }
 
         return DBMedias;
-
     }
 
-    public void Dispose()
-    {
-        connection.Dispose();
-    }
-
+    public void Dispose() => connection.Dispose();
 }

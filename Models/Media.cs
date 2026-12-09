@@ -7,6 +7,8 @@ public class Media
     public int Year { get; private set; }
     public long Id { get; private set;}
     public Cover Cover { get; private set; }
+    public bool HasCover => !string.IsNullOrWhiteSpace(Cover.Path);
+    public bool HasNoCover => !HasCover;
     public MediaCategory Category { get; private set; }
 
     public Media(string name, int year, MediaCategory category, string? coverPath = null)
