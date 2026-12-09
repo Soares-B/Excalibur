@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Excalibur.UI.ViewModels;
 
 namespace Excalibur.UI.Views;
 
@@ -9,9 +10,13 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
-    private void AddMedia_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private async void AddMedia_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        var window = new AddMediaWindow();
-        window.ShowDialog(this);
+        if (DataContext is not MainViewModel viewModel)
+            return;
+
+        var window = new AddMediaWindow(viewModel.Library);
+        await window.ShowDialog(this);
+        viewModel.RefreshMedias();
     }
 }

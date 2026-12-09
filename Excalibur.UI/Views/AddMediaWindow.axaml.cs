@@ -9,71 +9,73 @@ namespace Excalibur.UI.Views;
 
 public partial class AddMediaWindow : Window
 {
+    private readonly Library library;
 
-    Library library = new Library();
+    public string MediaName { get; set; } = string.Empty;
+    public int MediaYear { get; set; }
+    public IReadOnlyList<IStorageFile>? MediaFiles { get; set; }
+    public string MediaExtension { get; set; } = string.Empty;
+    public IReadOnlyList<IStorageFile>? CoverFiles { get; set; }
 
-    public string MediaName {get; set;}
-    public int MediaYear {get; set;}
-    public IReadOnlyList<IStorageFile> MediaFiles {get; set;}
-    public string MediaExtension {get; set;}
-    public IReadOnlyList<IStorageFile> CoverFiles {get; set;}
-    public string CoverExtension {get; set;}
-    
-    public AddMediaWindow()
+    public AddMediaWindow(Library library)
     {
         InitializeComponent();
+        this.library = library;
     }
 
-   private async void MediaOpenStorage(object? sender, RoutedEventArgs e)
+    private async void MediaOpenStorage(object? sender, RoutedEventArgs e)
     {
-        MediaFiles = await StorageProvider.OpenFilePickerAsync(
-            new FilePickerOpenOptions()
-        );
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions());
+        MediaFiles = files;
 
-        if (MediaFiles.Count > 0)
+        if (files.Count > 0)
         {
-            LocationButton.Content = MediaFiles[0].Path.LocalPath;
-            MediaExtension = Path.GetExtension(MediaFiles[0].Path.LocalPath);
+            LocationButton.Content = files[0].Path.LocalPath;
+            MediaExtension = Path.GetExtension(files[0].Path.LocalPath);
         }
     }
 
     private async void CoverOpenStorage(object? sender, RoutedEventArgs e)
     {
-        CoverFiles = await StorageProvider.OpenFilePickerAsync(
-            new FilePickerOpenOptions()
-        );
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions());
+        CoverFiles = files;
 
-        if (CoverFiles.Count > 0)
-        {
-            CoverButton.Content = CoverFiles[0].Path.LocalPath;
-        }
+        if (files.Count > 0)
+            CoverButton.Content = files[0].Path.LocalPath;
     }
 
-    private void Cancel(object? sender, RoutedEventArgs e)
-    {
-        this.Close();
-    }
+    private void Cancel(object? sender, RoutedEventArgs e) => Close();
 
     private void AddMedia(object? sender, RoutedEventArgs e)
     {
         MediaName = NameBox.Text ?? string.Empty;
-        MediaYear = int.TryParse(YearBox.Text, out int year) ? year : 0;
-
-        if (string.IsNullOrWhiteSpace(MediaName) || 
-            MediaYear <= 0 ||
-            MediaFiles == null || MediaFiles.Count == 0)
+        if (string.IsNullOrWhiteSpace(YearBox.Text))
         {
-            return;
+            MediaYear = 0;
+        }
+        else
+        {
+            MediaYear = int.TryParse(YearBox.Text, out int year) ? year : 0;
         }
 
+        if (string.IsNullOrWhiteSpace(MediaName) ||
+            MediaFiles == null || MediaFiles.Count == 0)
+            return;
+
+        string mediaPath = MediaFiles[0].Path.LocalPath;
+        string? coverPath = CoverFiles is { Count: > 0 }
+            ? CoverFiles[0].Path.LocalPath
+            : null;
+
+        bool added = false;
         switch (MediaExtension)
         {
             case ".epub":
-                {
-                    library.AddMedia(new Book(MediaName, MediaYear, CoverFiles[0].Path.LocalPath));
-                    break;
-                }
+                added = library.AddMedia(new Book(MediaName, MediaYear, coverPath), mediaPath);
+                break;
         }
-    }
 
+        if (added)
+            Close();
+    }
 }
