@@ -48,6 +48,13 @@ internal class Database : IDisposable
                 );
             ";
             command.ExecuteNonQuery();
+
+            command.CommandText = @"
+                INSERT INTO Config (SelectedTheme)
+                SELECT 'Saber'
+                WHERE NOT EXISTS (SELECT 1 FROM Config);
+            ";
+            command.ExecuteNonQuery();
             
             command.CommandText = @"
                 CREATE TABLE IF NOT EXISTS Medias(
@@ -215,7 +222,7 @@ internal class Database : IDisposable
 
         if (reader.Read())
         {
-            configs["CurrentTheme"] = reader.GetString(reader.GetOrdinal("Theme"));   
+            configs["CurrentTheme"] = reader.GetString(reader.GetOrdinal("SelectedTheme"));   
         }
 
         return configs;

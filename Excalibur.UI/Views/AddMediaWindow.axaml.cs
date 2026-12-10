@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using System.IO;
 using System.Collections.Generic;
 using Excalibur.Models;
+using Excalibur.UI.ViewModels;
 
 namespace Excalibur.UI.Views;
 
@@ -17,10 +18,11 @@ public partial class AddMediaWindow : Window
     public string MediaExtension { get; set; } = string.Empty;
     public IReadOnlyList<IStorageFile>? CoverFiles { get; set; }
 
-    public AddMediaWindow(Library library)
+    public AddMediaWindow(MainViewModel viewModel)
     {
         InitializeComponent();
-        this.library = library;
+        library = viewModel.Library;
+        DataContext = viewModel;
     }
 
     private async void MediaOpenStorage(object? sender, RoutedEventArgs e)

@@ -59,7 +59,9 @@
 						    <TextBox Width="500" Margin="20,0,0,0">
 							
 						    </TextBox>
-							<Button />
+							<Button Content="Add Media" Width="100" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="AddMedia_Click"    
+                            />
 						</StackPanel>
 					</Grid>
 					
@@ -82,7 +84,7 @@
 										        Width="150"
                                                 Height="200"
                                                 Background="#888"
-                                                Margin="5"
+                                                Margin="20"
                                                 CornerRadius="5"
 											    ClipToBounds="True"
 									    >
@@ -190,6 +192,12 @@
 				<Setter Property="Foreground" Value="{Binding ThemePallete[0]}"/>
 			</Style>
 		</Style>
+
+        <Style Selector="Button">
+            <Style Selector="^:pointerover">
+                <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+        </Style>
 
 		<Style Selector="Border.MediaItem">
 
