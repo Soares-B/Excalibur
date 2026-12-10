@@ -1,4 +1,4 @@
 # Visual Studio
 .vs/
-obj/
-bin/
+**/obj/
+**/bin/

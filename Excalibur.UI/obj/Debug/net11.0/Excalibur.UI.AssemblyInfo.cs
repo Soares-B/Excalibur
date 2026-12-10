@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Excalibur.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73cda6fd7d3e5eeb4d3c09fd50b8dbb93caac908")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4c00fdac863f33c5e4075d9a384866a0b22773c9")]
 [assembly: System.Reflection.AssemblyProductAttribute("Excalibur.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Excalibur.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -171,6 +171,12 @@
 		<Style Selector="TabControl TabItem">
 			<Setter Property="Foreground" Value="{Binding ThemePallete[2]}"/>
 			
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Foreground" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+
 			<Setter Property="Template">
 				<ControlTemplate>
 					<Border Background="Transparent"
@@ -186,6 +192,7 @@
 
 			<Style Selector="^:pointerover">
 				<Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Foreground" Value="{Binding ThemePallete[1]}"/>
 			</Style>
 
 			<Style Selector="^:selected">
