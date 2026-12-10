@@ -23,9 +23,17 @@
 		<converters:PathToBitmapConverter x:Key="PathToBitmap"/>
 	</Window.Resources>
        
-		<TabControl HorizontalAlignment="Center" Margin="0,0,0,10">
+		<TabControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
 
-            <TabItem>
+			<TabControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<WrapPanel Orientation="Horizontal"
+							   HorizontalAlignment="Center"
+							   Margin="0,0,0,10"/>
+				</ItemsPanelTemplate>
+			</TabControl.ItemsPanel>
+			
+			<TabItem>
                 <TabItem.Header>
                     
                         <StackPanel
@@ -33,59 +41,74 @@
                             HorizontalAlignment="Center"
                             Spacing="4"
                         >
-                            <PathIcon Data="{Binding Icons[Library]}" Foreground="{Binding ThemePallete[0]}">
+                            <PathIcon Data="{Binding Icons[Library]}">
                             </PathIcon>
 
-                            <TextBlock Text="Library" Foreground="{Binding ThemePallete[0]}"
+                            <TextBlock Text="Library"
                             />
                         </StackPanel>
                 </TabItem.Header>
-				
-                <Grid>
-                    <ScrollViewer
-                        IsVisible="{Binding HasMedia}"
-                    >
-                        <ItemsControl ItemsSource="{Binding Medias}">
-                            <ItemsControl.ItemsPanel>
-								
-                                <ItemsPanelTemplate>
-                                    <WrapPanel Orientation="Horizontal"/>
-                                </ItemsPanelTemplate>
-								
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-								
-                                <DataTemplate>
-                                    <Border Classes="MediaItem"
-										    Width="150"
-                                            Height="200"
-                                            Background="#888"
-                                            Margin="5"
-                                            CornerRadius="5"
-											ClipToBounds="True"
-									>
-										<Grid>
-											<Image
-                                                Stretch="UniformToFill"											
-												Source="{Binding Cover.Path, Converter={StaticResource PathToBitmap}}"
-												IsVisible="{Binding HasCover}"
-												
-                                            />
 
-											<TextBlock
-												VerticalAlignment="Center"
-												HorizontalAlignment="Center"
-												Text="{Binding Name}"
-												IsVisible="{Binding HasNoCover}"
-                                            />
-										</Grid>
-                                    </Border>								
-                                </DataTemplate>
+				<Grid RowDefinitions="30,Auto">
+
+					<Grid Grid.Row="0"
+						HorizontalAlignment="Stretch"
+						ColumnDefinitions="1*,1*"
+					>
+						<StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Stretch">
+						    <TextBox Width="500" Margin="20,0,0,0">
+							
+						    </TextBox>
+							<Button />
+						</StackPanel>
+					</Grid>
+					
+				    <Grid Grid.Row="1">
+                        <ScrollViewer
+                            IsVisible="{Binding HasMedia}"
+                        >
+                            <ItemsControl ItemsSource="{Binding Medias}">
+                                <ItemsControl.ItemsPanel>
 								
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
-                </Grid>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+								
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+								
+                                    <DataTemplate>
+                                        <Border Classes="MediaItem"
+										        Width="150"
+                                                Height="200"
+                                                Background="#888"
+                                                Margin="5"
+                                                CornerRadius="5"
+											    ClipToBounds="True"
+									    >
+										    <Grid>
+											    <Image
+                                                    Stretch="UniformToFill"											
+												    Source="{Binding Cover.Path, Converter={StaticResource PathToBitmap}}"
+												    IsVisible="{Binding HasCover}"
+												
+                                                />
+
+											    <TextBlock
+												    VerticalAlignment="Center"
+												    HorizontalAlignment="Center"
+												    Text="{Binding Name}"
+												    IsVisible="{Binding HasNoCover}"
+                                                />
+										    </Grid>
+                                        </Border>								
+                                    </DataTemplate>
+								
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+				</Grid>
             </TabItem>
 
             <TabItem>
@@ -95,10 +118,10 @@
                             HorizontalAlignment="Center"
                             Spacing="4"
                         >
-                            <PathIcon Data="{Binding Icons[InProgress]}" Foreground="{Binding ThemePallete[0]}">
+                            <PathIcon Data="{Binding Icons[InProgress]}">
                             </PathIcon>
 
-                            <TextBlock Text="In Progress" Foreground="{Binding ThemePallete[0]}"
+                            <TextBlock Text="In Progress"
                             />
                         </StackPanel>
                 </TabItem.Header>
@@ -112,10 +135,10 @@
                             HorizontalAlignment="Center"
                             Spacing="4"
                         >
-                            <PathIcon Data="{Binding Icons[Collections]}" Foreground="{Binding ThemePallete[0]}">
+                            <PathIcon Data="{Binding Icons[Collections]}">
                             </PathIcon>
 
-                            <TextBlock Text="Collections" Foreground="{Binding ThemePallete[0]}"
+                            <TextBlock Text="Collections"
                             />
                         </StackPanel>
                 </TabItem.Header>
@@ -129,10 +152,10 @@
                             HorizontalAlignment="Center"
                             Spacing="4"
                         >
-                            <PathIcon Data="{Binding Icons[Options]}" Foreground="{Binding ThemePallete[0]}">
+                            <PathIcon Data="{Binding Icons[Options]}">
                             </PathIcon>
 
-                            <TextBlock Text="Options" Foreground="{Binding ThemePallete[0]}"
+                            <TextBlock Text="Options"
                             />
                         </StackPanel>
                 </TabItem.Header>
@@ -143,12 +166,30 @@
 
 	<Window.Styles>
 
-        <Style Selector="TabControl TabItem">
-            
-            <Style Selector="^:pointerover">
-                <Setter Property="Cursor" Value="Hand" />
-            </Style>
-        </Style>
+		<Style Selector="TabControl TabItem">
+			<Setter Property="Foreground" Value="{Binding ThemePallete[2]}"/>
+			
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Background="Transparent"
+							Padding="{TemplateBinding Padding}">
+						<ContentPresenter Name="PART_ContentPresenter"
+										  Content="{TemplateBinding Header}"
+										  ContentTemplate="{TemplateBinding HeaderTemplate}"
+										  HorizontalAlignment="Center"
+										  HorizontalContentAlignment="Center"/>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+
+			<Style Selector="^:pointerover">
+				<Setter Property="Cursor" Value="Hand"/>
+			</Style>
+
+			<Style Selector="^:selected">
+				<Setter Property="Foreground" Value="{Binding ThemePallete[0]}"/>
+			</Style>
+		</Style>
 
 		<Style Selector="Border.MediaItem">
 
