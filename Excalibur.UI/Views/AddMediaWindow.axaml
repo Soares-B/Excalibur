@@ -62,4 +62,12 @@
 
     </Grid>
 
+	<Window.Styles>
+
+		<Style Selector="Button:pointerover">
+		    <Setter Property="Cursor" Value="Hand"/>
+		</Style>
+		
+	</Window.Styles>
+
 </Window>
