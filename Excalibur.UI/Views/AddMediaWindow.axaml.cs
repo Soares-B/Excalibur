@@ -18,6 +18,8 @@ public partial class AddMediaWindow : Window
     public string MediaExtension { get; set; } = string.Empty;
     public IReadOnlyList<IStorageFile>? CoverFiles { get; set; }
 
+    private readonly AddMediaViewModel addViewModel;
+
     public AddMediaWindow(MainViewModel viewModel)
     {
         InitializeComponent();
@@ -33,6 +35,7 @@ public partial class AddMediaWindow : Window
         if (files.Count > 0)
         {
             LocationButton.Content = files[0].Path.LocalPath;
+            addViewModel.MediaPath = files[0].Path.LocalPath;
             MediaExtension = Path.GetExtension(files[0].Path.LocalPath);
         }
     }
@@ -44,6 +47,7 @@ public partial class AddMediaWindow : Window
 
         if (files.Count > 0)
             CoverButton.Content = files[0].Path.LocalPath;
+            addViewModel.CoverPath = files[0].Path.LocalPath;
     }
 
     private void Cancel(object? sender, RoutedEventArgs e) => Close();

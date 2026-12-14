@@ -57,7 +57,6 @@
         <Button Grid.Row="2" Grid.Column="1"
                 Content="Add" HorizontalContentAlignment="Center"    VerticalContentAlignment="Center"
                 Width="215" Height="40" CornerRadius="5" HorizontalAlignment="Center"
-                Click="AddMedia"
                 />
 
     </Grid>
