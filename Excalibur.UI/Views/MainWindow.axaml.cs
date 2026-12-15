@@ -3,19 +3,20 @@ using Avalonia.Controls;
 using Excalibur.Models;
 using Avalonia.Interactivity;
 using Excalibur.UI.ViewModels;
+using System;
 
 namespace Excalibur.UI.Views;
 
 public partial class MainWindow : Window
-{    
-    public IReadOnlyList<Media> Medias;
+{
+    private readonly MainViewModel vm;
     public Library library;
+
     public MainWindow()
     {
         InitializeComponent();
-        var vm = new MainViewModel();    
-        DataContext = vm;
-        Medias = vm.Medias;
+        vm = new MainViewModel();    
+        DataContext = vm;        
         library = vm.library;
     }
 
@@ -25,6 +26,7 @@ public partial class MainWindow : Window
         {
             WindowStartupLocation = WindowStartupLocation.CenterOwner
         };
+        add.MediaAdded += () => vm.RefreshMedias();     
         add.Show();
     }
 }

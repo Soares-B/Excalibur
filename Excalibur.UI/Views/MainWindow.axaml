@@ -6,7 +6,9 @@
         x:Class="Excalibur.UI.Views.MainWindow"
 		xmlns:vm="using:Excalibur.UI.ViewModels"
 		x:DataType="vm:MainViewModel"
+		xmlns:controls="using:Excalibur.UI.Controls"
         Title="Excalibur">
+	
 	<Grid>
 		<TabControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
 
@@ -45,15 +47,7 @@
 
 								<ItemsControl.ItemTemplate>
 									<DataTemplate>
-										<Border
-											Width="150"
-											Height="220"
-											Background="Gray"
-											Margin="10"
-											CornerRadius="10"
-										>
-											<TextBlock Text="Teste" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-										</Border>
+										<controls:MediaCard/>
 									</DataTemplate>
 								</ItemsControl.ItemTemplate>
 							</ItemsControl>
