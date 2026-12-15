@@ -6,5 +6,9 @@
 
     <Application.Styles>
         <Fluent2Theme />
+
+        <Style Selector="Button:pointerover">
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
     </Application.Styles>
 </Application>
