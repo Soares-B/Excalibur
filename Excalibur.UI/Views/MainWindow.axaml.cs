@@ -15,7 +15,8 @@ public partial class MainWindow : Window
         if (DataContext is not MainViewModel viewModel)
             return;
 
-        var window = new AddMediaWindow(viewModel);
+        var vm = new AddMediaViewModel(viewModel.Library);
+        var window = new AddMediaWindow(vm);
         await window.ShowDialog(this);
         viewModel.RefreshMedias();
     }
