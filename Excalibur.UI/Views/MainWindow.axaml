@@ -3,9 +3,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="Excalibur.UI.MainWindow"
-		xmlns:local="using:Excalibur.UI"
-		x:DataType="local:MainWindow"
+        x:Class="Excalibur.UI.Views.MainWindow"
+		xmlns:vm="using:Excalibur.UI.ViewModels"
+		x:DataType="vm:MainViewModel"
         Title="Excalibur">
 	<Grid>
 		<TabControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
@@ -30,7 +30,7 @@
 					<Grid Grid.Row="0" ColumnDefinitions="*,*">
 						<StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
 							<TextBox Width="750" Margin="10,0,0,0" VerticalContentAlignment="Center" FontSize="16"/>
-							<Button Content="Add media" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+							<Button Content="Add media" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="AddMediaWindow" />
 						</StackPanel>
 					</Grid>
 
