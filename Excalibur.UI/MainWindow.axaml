@@ -4,6 +4,48 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Excalibur.UI.MainWindow"
-        Title="Excalibur.UI">
-    Welcome to Avalonia!
+        Title="Excalibur">
+	<Grid>
+		<TabControl>
+			<TabItem>
+				
+				<TabItem.Header>
+					<StackPanel>
+						<TextBlock Text="Library" />
+					</StackPanel>
+				</TabItem.Header>
+				
+			</TabItem>
+
+			<TabItem>
+
+				<TabItem.Header>
+					<StackPanel>
+						<TextBlock Text="In Progress" />
+					</StackPanel>
+				</TabItem.Header>
+
+			</TabItem>
+
+			<TabItem>
+
+				<TabItem.Header>
+					<StackPanel>
+						<TextBlock Text="Collections" />
+					</StackPanel>
+				</TabItem.Header>
+
+			</TabItem>
+
+			<TabItem>
+
+				<TabItem.Header>
+					<StackPanel>
+						<TextBlock Text="Options" />
+					</StackPanel>
+				</TabItem.Header>
+
+			</TabItem>
+		</TabControl>
+	</Grid>
 </Window>
