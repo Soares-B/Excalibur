@@ -8,18 +8,11 @@
 
     <Application.Styles>
         <Fluent2Theme />
-        <Style Selector="Button">
-            <Setter Property="Foreground" Value="{DynamicResource Color3}" />
-            
+        <Style Selector="Button">            
             <Style Selector="^:pointerover">
                 <Setter Property="Cursor" Value="Hand"/>                
             </Style>
         </Style>
-
-        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Foreground" Value="{DynamicResource Color1}" />
-        </Style>
-
         
     </Application.Styles>
 

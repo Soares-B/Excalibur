@@ -17,7 +17,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private IReadOnlyList<Media> medias = new List<Media>();
 
-    public Dictionary<string, ThemeVariant> Themes {get;} = ThemeVariants.Themes;
+    public List<KeyValuePair<string, ThemeVariant>> Themes { get; } = ThemeVariants.Themes.ToList();
 
     public MainViewModel()
     {

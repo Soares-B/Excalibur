@@ -107,9 +107,9 @@
 					</StackPanel>
 				</TabItem.Header>
 
-				<TabControl>
+				<TabControl TabStripPlacement="Left">
 
-					<TabItem Header="Themes">
+					<TabItem Header="Themes" Width="150">
 						<ScrollViewer>
 							<ItemsControl ItemsSource="{Binding Themes}">
 
