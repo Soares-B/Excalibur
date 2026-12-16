@@ -1,0 +1,17 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Excalibur.UI.Controls.ThemeCard"
+    xmlns:model="using:Excalibur.UI.Themes"
+    x:DataType="model:ThemeVariants"
+>
+
+    <Border
+        Width="250"
+        Height="100"
+        Background="{DynamicResource Color3}"
+    >
+
+    </Border>
+
+</UserControl>

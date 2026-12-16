@@ -1,14 +1,49 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Excalibur.UI.App"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+             RequestedThemeVariant="Default"
+             xmlns:themes="using:Excalibur.UI.Themes"
+             >
+             
 
     <Application.Styles>
         <Fluent2Theme />
-
-        <Style Selector="Button:pointerover">
-            <Setter Property="Cursor" Value="Hand"/>
+        <Style Selector="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Color3}" />
+            
+            <Style Selector="^:pointerover">
+                <Setter Property="Cursor" Value="Hand"/>                
+            </Style>
         </Style>
+
+        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource Color1}" />
+        </Style>
+
+        
     </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+
+                <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Saber}">
+                    <SolidColorBrush x:Key="Color1" Color="#F3E6C1" />
+                    <SolidColorBrush x:Key="Color2" Color="#D2CFBF" />
+                    <SolidColorBrush x:Key="Color3" Color="#A2BCC4" />
+                    <SolidColorBrush x:Key="Color4" Color="#36486A" />
+                    <SolidColorBrush x:Key="Color5" Color="#293853" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Miku}">
+                    <SolidColorBrush x:Key="Color1" Color="#FDFEF2" />
+                    <SolidColorBrush x:Key="Color2" Color="#FBE4D6" />
+                    <SolidColorBrush x:Key="Color3" Color="#94D1D2" />
+                    <SolidColorBrush x:Key="Color4" Color="#50B7B4" />
+                    <SolidColorBrush x:Key="Color5" Color="#00939B" />
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
 </Application>

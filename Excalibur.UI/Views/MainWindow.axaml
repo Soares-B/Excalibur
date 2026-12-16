@@ -7,7 +7,9 @@
 		xmlns:vm="using:Excalibur.UI.ViewModels"
 		x:DataType="vm:MainViewModel"
 		xmlns:controls="using:Excalibur.UI.Controls"
-        Title="Excalibur">
+        Title="Excalibur"
+		Background="{DynamicResource Color5}"
+>
 	
 	<Grid>
 		<TabControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
@@ -16,24 +18,29 @@
 				<ItemsPanelTemplate>
 					<WrapPanel Orientation="Horizontal"
 							   HorizontalAlignment="Center"
-							   Margin="0,0,0,10"/>
+							   />
 				</ItemsPanelTemplate>
 			</TabControl.ItemsPanel>
 
 			<TabItem>
 				
 				<TabItem.Header >
-					<StackPanel>
-						<TextBlock Text="Library" />
+					<StackPanel Spacing="4">
+						<PathIcon Classes="SVGIcon"
+							Width="24"
+							Height="24"						
+							Data="{Binding Icons.LibraryIcon}"
+						/>
+						<TextBlock Classes="TabItemName" Text="Library" />
 					</StackPanel>
 				</TabItem.Header>
 
 				<Grid RowDefinitions="35,*">
 					<Grid Grid.Row="0" ColumnDefinitions="*,*">
-						<StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
-							<TextBox Width="750" Margin="10,0,0,0" VerticalContentAlignment="Center" FontSize="16"/>
-							<Button Content="Add media" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="AddMediaWindow" />
-						</StackPanel>
+						<Grid Grid.Column="0" ColumnDefinitions="*,auto">
+							<TextBox Margin="10,0,10,0" VerticalContentAlignment="Center" FontSize="16" Grid.Column="0"/>
+							<Button Content="Add media" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="AddMediaWindow" Grid.Column="1" />
+						</Grid>
 					</Grid>
 
 					<Grid Grid.Row="1">
@@ -60,8 +67,13 @@
 			<TabItem>
 
 				<TabItem.Header>
-					<StackPanel>
-						<TextBlock Text="In Progress" />
+					<StackPanel Spacing="4">
+						<PathIcon Classes="SVGIcon"
+							Width="24"
+							Height="24"						
+							Data="{Binding Icons.InProgressIcon}"
+						/>
+						<TextBlock Classes="TabItemName" Text="In Progress" />
 					</StackPanel>
 				</TabItem.Header>
 
@@ -70,8 +82,13 @@
 			<TabItem>
 
 				<TabItem.Header>
-					<StackPanel>
-						<TextBlock Text="Collections" />
+					<StackPanel Spacing="4">
+						<PathIcon Classes="SVGIcon"
+							Width="24"
+							Height="24"						
+							Data="{Binding Icons.CollectionsIcon}"
+						/>
+						<TextBlock Classes="TabItemName" Text="Collections" />
 					</StackPanel>
 				</TabItem.Header>
 
@@ -80,10 +97,39 @@
 			<TabItem>
 
 				<TabItem.Header>
-					<StackPanel>
-						<TextBlock Text="Options" />
+					<StackPanel Spacing="4">
+						<PathIcon Classes="SVGIcon"
+							Width="24"
+							Height="24"						
+							Data="{Binding Icons.OptionsIcon}"
+						/>
+						<TextBlock Classes="TabItemName" Text="Options" />
 					</StackPanel>
 				</TabItem.Header>
+
+				<TabControl>
+
+					<TabItem Header="Themes">
+						<ScrollViewer>
+							<ItemsControl ItemsSource="{Binding Themes}">
+
+								<ItemsControl.ItemsPanel>
+									<ItemsPanelTemplate>
+										<WrapPanel />									
+									</ItemsPanelTemplate>
+								</ItemsControl.ItemsPanel>
+
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<controls:ThemeCard />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+
+							</ItemsControl>
+						</ScrollViewer>
+					</TabItem>
+
+				</TabControl>
 
 			</TabItem>
 		</TabControl>
@@ -92,6 +138,35 @@
 	<Window.Styles>
 
 		<Style Selector="TabItem">
+
+			<Setter Property="Foreground" Value="{DynamicResource Color3}"/>
+			<Setter Property="Margin" Value="0,0,0,10"/>
+
+			<Style Selector="^ PathIcon.SVGIcon">
+				<Setter Property="Margin" Value="0,10,0,-10"/>
+				<Setter Property="Transitions">
+					<Transitions>
+						<ThicknessTransition Property="Margin" Duration="0:0:0.2"/>
+					</Transitions>
+				</Setter>
+			</Style>
+
+			<Style Selector="^ TextBlock.TabItemName">
+				<Setter Property="Opacity" Value="0"/>
+				<Setter Property="Transitions">
+					<Transitions>
+						<DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+					</Transitions>
+				</Setter>
+			</Style>
+
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Foreground" Duration="0:0:0.2" />
+					<TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+
 			<Setter Property="Template">
 				<ControlTemplate>
 					<Border Background="Transparent"
@@ -104,6 +179,24 @@
 					</Border>
 				</ControlTemplate>
 			</Setter>
+
+			<Style Selector="^:pointerover">
+				<Setter Property="Cursor" Value="Hand" />
+				<Setter Property="Foreground" Value="{DynamicResource Color2}" />
+				<Setter Property="RenderTransform" Value="Scale(1.1, 1.1)" />
+
+				<Style Selector="^ PathIcon.SVGIcon">
+					<Setter Property="Margin" Value="0" />
+				</Style>
+
+				<Style Selector="^ TextBlock.TabItemName">
+					<Setter Property="Opacity" Value="1"/>					
+				</Style>
+			</Style>
+
+			<Style Selector="^:selected">
+				<Setter Property="Foreground" Value="{DynamicResource Color1}" />				
+			</Style>
 		</Style>
 		
 	</Window.Styles>

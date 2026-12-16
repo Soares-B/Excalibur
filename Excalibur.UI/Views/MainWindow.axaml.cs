@@ -1,9 +1,7 @@
-using System.Collections.Generic;
 using Avalonia.Controls;
 using Excalibur.Models;
 using Avalonia.Interactivity;
 using Excalibur.UI.ViewModels;
-using System;
 
 namespace Excalibur.UI.Views;
 
@@ -20,13 +18,15 @@ public partial class MainWindow : Window
         library = vm.library;
     }
 
-    public void AddMediaWindow(object? sender, RoutedEventArgs e)
+    public async void AddMediaWindow(object? sender, RoutedEventArgs e)
+{
+    var add = new AddMediaWindow(library)
     {
-        var add = new AddMediaWindow(library)
-        {
-            WindowStartupLocation = WindowStartupLocation.CenterOwner
-        };
-        add.MediaAdded += () => vm.RefreshMedias();     
-        add.Show();
-    }
+        WindowStartupLocation = WindowStartupLocation.CenterOwner
+    };
+
+    add.MediaAdded += () => vm.RefreshMedias();
+
+    await add.ShowDialog(this);
+}
 }

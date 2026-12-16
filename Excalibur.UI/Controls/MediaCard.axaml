@@ -3,8 +3,8 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:converters="using:Excalibur.UI.Converters"
 	x:Class="Excalibur.UI.Controls.MediaCard"
-	xmlns:vm="using:Excalibur.Models"
-	x:DataType="vm:Media"
+	xmlns:model="using:Excalibur.Models"
+	x:DataType="model:Media"
 >
 
 <UserControl.Resources>
@@ -14,7 +14,7 @@
 	<Border
 		Width="150"
 		Height="220"
-		Background="Gray"
+		Background="{DynamicResource Color3}"
 		Margin="20"
 		CornerRadius="10"
 		ClipToBounds="True"
