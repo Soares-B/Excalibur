@@ -1,4 +1,6 @@
 namespace Excalibur.Models;
+
+using System.Data;
 using System.IO;
 
 public class Library : IDisposable
@@ -86,5 +88,13 @@ public class Library : IDisposable
         Dictionary<string, string> config = database.ConfigInfo();
         return config;
     }
+
+    public bool ConfigChange(string setting, string value)
+    {
+        bool changed = database.ConfigChange(setting, value);
+
+        return changed;
+    }
+    
     public void Dispose() => database.Dispose();
 }

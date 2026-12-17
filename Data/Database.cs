@@ -295,6 +295,28 @@ internal class Database : IDisposable
 
         return configs;
     }
+
+    public bool ConfigChange(string column, string data)
+    {
+        using var command = connection.CreateCommand();
+
+        try{
+                command.CommandText = @$"
+                UPDATE Config
+                SET {column} = $data
+            ";
+            
+            command.Parameters.AddWithValue("$data", data);
+
+            command.ExecuteNonQuery();
+
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
     
     public List<Media> GetAllMedias()
     {

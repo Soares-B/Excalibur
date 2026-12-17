@@ -31,6 +31,8 @@ public partial class App : Application
 
     public void ChangeTheme(string theme)
     {
-        RequestedThemeVariant = ThemeVariants.Themes[theme];
+        Library library = new();
+        library.ConfigChange("SelectedTheme", theme);
+        RequestedThemeVariant = ThemeVariants.Themes[theme];        
     }
 }
