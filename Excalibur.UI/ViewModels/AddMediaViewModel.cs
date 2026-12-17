@@ -3,12 +3,15 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Excalibur.Models;
 using System.IO;
+using System;
 
 namespace Excalibur.UI.ViewModels;
 
 public partial class AddMediaViewModel : ObservableValidator
 {
     private Library library;
+
+    public event Action? MediaAdded;
 
     [ObservableProperty]
     [Required(ErrorMessage = "Invalid media name.")]
@@ -45,11 +48,12 @@ public partial class AddMediaViewModel : ObservableValidator
         int insertYear = int.TryParse(MediaYear, out int year) ? year : 0;
         string? insertCover = CoverPath != string.Empty ? CoverPath : null;
 
-        switch (extension)
+        switch (extension.ToLowerInvariant())
         {
             //Books
             case "epub":
                 library.AddMedia(new Book(MediaName, insertYear, insertCover), MediaPath);
+                MediaAdded?.Invoke();
                 break;
         }
     }

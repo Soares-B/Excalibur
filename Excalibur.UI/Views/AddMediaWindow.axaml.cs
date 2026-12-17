@@ -4,15 +4,23 @@ using Avalonia.Platform.Storage;
 using Avalonia.Interactivity;
 using System.IO;
 using Excalibur.Models;
+using System;
 
 namespace Excalibur.UI.Views;
 
 public partial class AddMediaWindow : Window
 {
+    public event Action? MediaAdded;
+
     public AddMediaWindow(Library lib)
     {
         InitializeComponent();
         var vm = new AddMediaViewModel(lib);
+        vm.MediaAdded += () =>
+        {
+            MediaAdded?.Invoke();
+            Close();
+        };
         DataContext = vm;
     }
 

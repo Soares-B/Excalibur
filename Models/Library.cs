@@ -15,7 +15,7 @@ public class Library : IDisposable
 
     public bool AddMedia(Media media, string MediaPath)
     {
-        if (media == null || string.IsNullOrWhiteSpace(MediaPath))
+        if (media == null || string.IsNullOrWhiteSpace(MediaPath) || !File.Exists(MediaPath))
             return false;
 
         long id = database.AddMediaDB(media, MediaPath);

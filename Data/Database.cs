@@ -94,26 +94,66 @@ internal class Database : IDisposable
         }
     }
 
+
     public long MainTables(Media media, string MediaPath)
     {
         using var transaction = connection.BeginTransaction();
+
         try
         {
             using var command = connection.CreateCommand();
             command.Transaction = transaction;
+            
             command.CommandText = @"
-                INSERT INTO Medias (Name, Year, MediaPath, CoverPath, Category)
-                VALUES ($name, $year, $mediaPath, $coverPath, $category);
-            ";
+            SELECT 1
+            FROM Medias
+            WHERE MediaPath = $mediaPath
+            LIMIT 1;
+        ";
+
+            command.Parameters.AddWithValue("$mediaPath", MediaPath);
+
+            bool alreadyExists;
+
+            using (var reader = command.ExecuteReader())
+            {
+                alreadyExists = reader.Read();
+            }
+
+            if (alreadyExists)
+            {
+                throw new InvalidOperationException(
+                    $"{media.Name} already exists in the database."
+                );
+            }
+
+            command.Parameters.Clear();
+
+            command.CommandText = @"
+            INSERT INTO Medias
+                (Name, Year, MediaPath, CoverPath, Category)
+            VALUES
+                ($name, $year, $mediaPath, $coverPath, $category);
+        ";
+
             command.Parameters.AddWithValue("$name", media.Name);
             command.Parameters.AddWithValue("$year", media.Year);
             command.Parameters.AddWithValue("$mediaPath", MediaPath);
-            command.Parameters.AddWithValue("$coverPath", (object?)media.Cover.Path ?? DBNull.Value);
-            command.Parameters.AddWithValue("$category", media.Category.ToString());
+            command.Parameters.AddWithValue(
+                "$coverPath",
+                (object?)media.Cover.Path ?? DBNull.Value
+            );
+            command.Parameters.AddWithValue(
+                "$category",
+                media.Category.ToString()
+            );
+
             command.ExecuteNonQuery();
 
-            command.CommandText = "SELECT last_insert_rowid()";
-            long mediaID = (long)command.ExecuteScalar()!;
+            command.Parameters.Clear();
+            command.CommandText = "SELECT last_insert_rowid();";
+
+            long mediaID = Convert.ToInt64(command.ExecuteScalar());
 
             switch (media)
             {
@@ -121,12 +161,18 @@ internal class Database : IDisposable
                     using (var insertCommand = connection.CreateCommand())
                     {
                         insertCommand.Transaction = transaction;
+
                         insertCommand.CommandText = @"
-                            INSERT INTO Books (MediaID, Author)
-                            VALUES ($id, $author);
-                        ";
+                        INSERT INTO Books (MediaID, Author)
+                        VALUES ($id, $author);
+                    ";
+
                         insertCommand.Parameters.AddWithValue("$id", mediaID);
-                        insertCommand.Parameters.AddWithValue("$author", (object?)book.Author ?? DBNull.Value);
+                        insertCommand.Parameters.AddWithValue(
+                            "$author",
+                            (object?)book.Author ?? DBNull.Value
+                        );
+
                         insertCommand.ExecuteNonQuery();
                     }
                     break;
@@ -135,29 +181,51 @@ internal class Database : IDisposable
                     using (var insertCommand = connection.CreateCommand())
                     {
                         insertCommand.Transaction = transaction;
+
                         insertCommand.CommandText = @"
-                            INSERT INTO Games (MediaID, Developer)
-                            VALUES ($id, $developer);
-                        ";
+                        INSERT INTO Games (MediaID, Developer)
+                        VALUES ($id, $developer);
+                    ";
+
                         insertCommand.Parameters.AddWithValue("$id", mediaID);
-                        insertCommand.Parameters.AddWithValue("$developer", (object?)game.Developer ?? DBNull.Value);
+                        insertCommand.Parameters.AddWithValue(
+                            "$developer",
+                            (object?)game.Developer ?? DBNull.Value
+                        );
+
                         insertCommand.ExecuteNonQuery();
                     }
                     break;
 
                 default:
-                    throw new NotSupportedException($"Categoria não suportada: {media.Category}");
+                    throw new NotSupportedException(
+                        $"Not supported: {media.Category}"
+                    );
             }
 
             transaction.Commit();
+
             return mediaID;
         }
-        catch
+        catch (Exception ex)
         {
-            transaction.Rollback();
+            Console.WriteLine($"Erro ao adicionar mídia: {ex}");
+
+            try
+            {
+                transaction.Rollback();
+            }
+            catch (Exception rollbackException)
+            {
+                Console.WriteLine(
+                    $"Erro no rollback: {rollbackException.Message}"
+                );
+            }
+
             return -1;
         }
     }
+
 
     public long AddMediaDB(Media media, string MediaPath) => MainTables(media, MediaPath);
 
@@ -227,6 +295,7 @@ internal class Database : IDisposable
 
         return configs;
     }
+    
     public List<Media> GetAllMedias()
     {
         List<Media> DBMedias = new List<Media>();
