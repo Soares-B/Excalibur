@@ -38,7 +38,7 @@
 				<Grid RowDefinitions="35,*">
 					<Grid Grid.Row="0" ColumnDefinitions="*,*">
 						<Grid Grid.Column="0" ColumnDefinitions="*,auto">
-							<TextBox Margin="10,0,10,0" VerticalContentAlignment="Center" FontSize="16" Grid.Column="0"/>
+							<TextBox Margin="10,0,10,0" VerticalContentAlignment="Center" FontSize="16" Grid.Column="0" Text="{Binding QueryMedia, Mode=TwoWay}" />
 							<Button Content="Add media" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="AddMediaWindow" Grid.Column="1" />
 						</Grid>
 					</Grid>
@@ -109,7 +109,19 @@
 
 				<TabControl TabStripPlacement="Left">
 
-					<TabItem Header="Themes" Width="150">
+					<TabItem Classes="TabItemSubOptions">
+
+						<TabItem.Header>
+							<StackPanel Spacing="4">
+								<PathIcon Classes="SVGIconSubOptions"
+									Width="24"
+									Height="24"						
+									Data="{Binding Icons.ThemesIcon}"
+								/>
+								<TextBlock Classes="TabItemNameSubOptions" Text="Themes" />
+							</StackPanel>
+						</TabItem.Header>
+
 						<ScrollViewer>
 							<ItemsControl ItemsSource="{Binding Themes}">
 
@@ -150,7 +162,7 @@
 					</Transitions>
 				</Setter>
 			</Style>
-
+			
 			<Style Selector="^ TextBlock.TabItemName">
 				<Setter Property="Opacity" Value="0"/>
 				<Setter Property="Transitions">
@@ -159,7 +171,7 @@
 					</Transitions>
 				</Setter>
 			</Style>
-
+			
 			<Setter Property="Transitions">
 				<Transitions>
 					<BrushTransition Property="Foreground" Duration="0:0:0.2" />
@@ -183,6 +195,38 @@
 				</ControlTemplate>
 			</Setter>
 
+			<Style Selector="^.TabItemSubOptions">
+				
+				<Style Selector="^ PathIcon.SVGIconSubOptions">
+					<Setter Property="Margin" Value="0,10,0,-10"/>
+					<Setter Property="Transitions">
+						<Transitions>
+							<ThicknessTransition Property="Margin" Duration="0:0:0.2"/>
+						</Transitions>
+					</Setter>
+				</Style>
+				
+				<Style Selector="^ TextBlock.TabItemNameSubOptions">
+					<Setter Property="Opacity" Value="0"/>
+					<Setter Property="Transitions">
+						<Transitions>
+							<DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+						</Transitions>
+					</Setter>
+				</Style>
+			
+				<Style Selector="^:pointerover">
+					<Style Selector="^ PathIcon.SVGIconSubOptions">
+						<Setter Property="Margin" Value="0" />
+					</Style>
+
+					<Style Selector="^ TextBlock.TabItemNameSubOptions">
+						<Setter Property="Opacity" Value="1"/>					
+					</Style>
+				</Style>
+
+			</Style>
+			
 			<Style Selector="^:pointerover">
 				<Setter Property="Cursor" Value="Hand" />
 				<Setter Property="Foreground" Value="{DynamicResource Color2}" />
@@ -195,6 +239,7 @@
 				<Style Selector="^ TextBlock.TabItemName">
 					<Setter Property="Opacity" Value="1"/>					
 				</Style>
+
 			</Style>
 
 			<Style Selector="^:selected">

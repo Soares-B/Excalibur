@@ -12,7 +12,7 @@ public partial class App : Application
 {
     public override void Initialize()
     {
-        Library library = new();
+        using Library library = new();
         Dictionary<string, string> config = library.GetConfig();
         string theme = config["CurrentTheme"];        
         AvaloniaXamlLoader.Load(this);
@@ -31,8 +31,8 @@ public partial class App : Application
 
     public void ChangeTheme(string theme)
     {
-        Library library = new();
-        library.ConfigChange("SelectedTheme", theme);
-        RequestedThemeVariant = ThemeVariants.Themes[theme];        
+        using Library library = new();
+        bool changed = library.ConfigChange("SelectedTheme", theme);
+        if(changed) RequestedThemeVariant = ThemeVariants.Themes[theme];        
     }
 }

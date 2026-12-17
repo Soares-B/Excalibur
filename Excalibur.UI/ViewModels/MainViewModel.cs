@@ -19,6 +19,9 @@ public partial class MainViewModel : ObservableObject
 
     public List<KeyValuePair<string, ThemeVariant>> Themes { get; } = ThemeVariants.Themes.ToList();
 
+    [ObservableProperty]
+    private string queryMedia = "";
+
     public MainViewModel()
     {
         RefreshMedias();
@@ -27,5 +30,10 @@ public partial class MainViewModel : ObservableObject
     public void RefreshMedias()
     {
         Medias = library.AllMedias().ToList();
+    }
+
+    partial void OnQueryMediaChanged(string value)
+    {
+        Medias = library.QuerySearch(value);
     }
 }

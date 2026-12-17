@@ -15,6 +15,16 @@ public class Library : IDisposable
 
     public IReadOnlyList<Media> AllMedias() => Medias;
 
+    public IReadOnlyList<Media> QuerySearch(string query)
+    {
+        var MediasQueried = Medias
+        .Where(m => m.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+        .OrderBy(m => m.Name)
+        .ToList();
+        
+        return MediasQueried;
+    }
+
     public bool AddMedia(Media media, string MediaPath)
     {
         if (media == null || string.IsNullOrWhiteSpace(MediaPath) || !File.Exists(MediaPath))
