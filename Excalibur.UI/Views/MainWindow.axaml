@@ -169,13 +169,16 @@
 
 			<Setter Property="Template">
 				<ControlTemplate>
-					<Border Background="Transparent"
-							Padding="{TemplateBinding Padding}">
+					<Border
+							Background="Transparent"							
+							Padding="{TemplateBinding Padding}"
+					>
 						<ContentPresenter Name="PART_ContentPresenter"
 										  Content="{TemplateBinding Header}"
 										  ContentTemplate="{TemplateBinding HeaderTemplate}"
 										  HorizontalAlignment="Center"
 										  HorizontalContentAlignment="Center"/>
+										  
 					</Border>
 				</ControlTemplate>
 			</Setter>
@@ -195,8 +198,9 @@
 			</Style>
 
 			<Style Selector="^:selected">
-				<Setter Property="Foreground" Value="{DynamicResource Color1}" />				
+				<Setter Property="Foreground" Value="{DynamicResource Color1}" />
 			</Style>
+			
 		</Style>
 		
 	</Window.Styles>

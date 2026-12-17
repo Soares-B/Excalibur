@@ -20,7 +20,8 @@
 			</StackPanel>
 			<Button Grid.Row="2" x:Name="Bttn" Content="Select Theme" Height="40" 
 					HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-					FontSize="18"		
+					FontSize="18"
+					Click="SelectTheme"	
 			/>
 		</Grid>
 	</Border>

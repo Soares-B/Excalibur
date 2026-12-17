@@ -28,4 +28,9 @@ public partial class App : Application
 
         base.OnFrameworkInitializationCompleted();
     }
+
+    public void ChangeTheme(string theme)
+    {
+        RequestedThemeVariant = ThemeVariants.Themes[theme];
+    }
 }

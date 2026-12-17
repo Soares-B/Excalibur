@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Styling;
 
@@ -8,6 +9,7 @@ namespace Excalibur.UI.Controls;
 
 public partial class ThemeCard : UserControl
 {
+    private string tn = "";
     public ThemeCard()
     {
         InitializeComponent();
@@ -20,6 +22,7 @@ public partial class ThemeCard : UserControl
     private void LoadColors()
     {
         if (DataContext is not KeyValuePair<string, ThemeVariant> kv) return;
+        tn = kv.Key;
         var t = kv.Value;
 
         Card.Background = Get("Color4", t);
@@ -34,5 +37,11 @@ public partial class ThemeCard : UserControl
         Sw5.Background = Get("Color5", t);
         Bttn.Background = Get("Color5", t);
         Bttn.Foreground = Get("Color1", t);
+    }
+
+    public void SelectTheme(object? sender, RoutedEventArgs e)
+    {
+        var app = (App)Application.Current!;
+        app.ChangeTheme(tn);
     }
 }

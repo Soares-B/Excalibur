@@ -26,6 +26,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#A2BCC4" />
                     <SolidColorBrush x:Key="Color4" Color="#36486A" />
                     <SolidColorBrush x:Key="Color5" Color="#293853" />
+
+                    <SolidColorBrush x:Key="TabItemBG" Color="#4436486A" />
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Miku}">
@@ -34,6 +36,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#94D1D2" />
                     <SolidColorBrush x:Key="Color4" Color="#50B7B4" />
                     <SolidColorBrush x:Key="Color5" Color="#00939B" />
+
+                    <SolidColorBrush x:Key="TabItemBG" Color="#8850B7B4" />
                 </ResourceDictionary>
 
             </ResourceDictionary.ThemeDictionaries>
