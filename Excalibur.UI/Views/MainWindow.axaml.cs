@@ -19,14 +19,27 @@ public partial class MainWindow : Window
     }
 
     public async void AddMediaWindow(object? sender, RoutedEventArgs e)
-{
-    var add = new AddMediaWindow(library)
     {
-        WindowStartupLocation = WindowStartupLocation.CenterOwner
-    };
+        var add = new AddMediaWindow(library)
+        {
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
 
-    add.MediaAdded += () => vm.RefreshMedias();
+        add.MediaAdded += () => vm.RefreshMedias();
 
-    await add.ShowDialog(this);
-}
+        await add.ShowDialog(this);
+    }
+
+    public void SortSelect(object? sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem menuItem)
+        {
+            string selected = menuItem.Name?.ToString();
+
+            if(!string.IsNullOrWhiteSpace(selected))
+            {
+                vm.SetSort(selected);
+            }
+        }
+    }
 }

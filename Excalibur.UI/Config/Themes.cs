@@ -13,6 +13,7 @@ public class ThemeVariants
     public static readonly ThemeVariant Savant = new("Savant", ThemeVariant.Dark);
     public static readonly ThemeVariant Mist = new("Mist", ThemeVariant.Dark);
     public static readonly ThemeVariant Milk = new("Milk", ThemeVariant.Dark);
+    public static readonly ThemeVariant Proxy = new("Proxy", ThemeVariant.Dark);
     public static readonly Dictionary<string, ThemeVariant> Themes = new()
     {
         ["Saber"] = Saber,
@@ -23,5 +24,6 @@ public class ThemeVariants
         ["Savant"] = Savant,
         ["Mist"] = Mist,
         ["Milk"] = Milk,
+        ["Proxy"] = Proxy,
     };
 }

@@ -44,7 +44,8 @@ internal class Database : IDisposable
         {
             command.CommandText = @"
                 CREATE TABLE IF NOT EXISTS Config(
-                    SelectedTheme TEXT NOT NULL DEFAULT 'Saber'
+                    SelectedTheme TEXT NOT NULL DEFAULT 'Saber',
+                    SortSelected TEXT NOT NULL DEFAULT 'Name Ascendent'
                 );
             ";
             command.ExecuteNonQuery();
@@ -55,12 +56,20 @@ internal class Database : IDisposable
                 WHERE NOT EXISTS (SELECT 1 FROM Config);
             ";
             command.ExecuteNonQuery();
+
+            command.CommandText = @"
+                INSERT INTO Config (SortSelected)
+                SELECT 'Name_Ascendent'
+                WHERE NOT EXISTS (SELECT 1 FROM Config);
+            ";
+            command.ExecuteNonQuery();
             
             command.CommandText = @"
                 CREATE TABLE IF NOT EXISTS Medias(
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     Name TEXT NOT NULL,
                     Year INTEGER NOT NULL,
+                    DateTimeAdded TEXT NOT NULL,
                     MediaPath TEXT NOT NULL,
                     CoverPath TEXT,
                     Category TEXT NOT NULL
@@ -130,14 +139,15 @@ internal class Database : IDisposable
             command.Parameters.Clear();
 
             command.CommandText = @"
-            INSERT INTO Medias
-                (Name, Year, MediaPath, CoverPath, Category)
-            VALUES
-                ($name, $year, $mediaPath, $coverPath, $category);
-        ";
+                INSERT INTO Medias
+                    (Name, Year, DateTimeAdded, MediaPath, CoverPath, Category)
+                VALUES
+                    ($name, $year, $dtadded, $mediaPath, $coverPath, $category);
+            ";
 
             command.Parameters.AddWithValue("$name", media.Name);
             command.Parameters.AddWithValue("$year", media.Year);
+            command.Parameters.AddWithValue("$dtadded", media.DateTimeAdded.ToString("yyyy-MM-dd HH:mm:ss"));
             command.Parameters.AddWithValue("$mediaPath", MediaPath);
             command.Parameters.AddWithValue(
                 "$coverPath",

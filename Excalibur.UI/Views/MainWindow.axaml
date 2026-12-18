@@ -39,8 +39,42 @@
 					<Grid Grid.Row="0" ColumnDefinitions="*,*">
 						<Grid Grid.Column="0" ColumnDefinitions="*,auto">
 							<TextBox Margin="10,0,10,0" VerticalContentAlignment="Center" FontSize="16" Grid.Column="0" Text="{Binding QueryMedia, Mode=TwoWay}" />
-							<Button Content="Add media" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="AddMediaWindow" Grid.Column="1" />
+							<Button Content="Add Media" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="AddMediaWindow" Grid.Column="1"/>
 						</Grid>
+						
+						<StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+							<DropDownButton Classes="Sort">
+								
+								<StackPanel Orientation="Horizontal" Spacing="4">
+									<PathIcon
+										Width="16"
+										Height="16"
+										Data="{Binding Icons.FilterIcon}"
+									/>
+									<TextBlock Text="Filter" FontSize="16" />
+								</StackPanel>
+
+								<DropDownButton.Flyout>
+									<MenuFlyout FlyoutPresenterClasses="Sort">
+
+										<MenuItem Header="Name" Classes="Sort">
+											<MenuItem Classes="SubMenuItem" Header="Ascendent" Name="Name_Ascendent" ToggleType="Radio" GroupName="Sort"/>
+											<MenuItem Classes="SubMenuItem" Header="Descendent" Name="Name_Descendent" ToggleType="Radio" GroupName="Sort"/>
+										</MenuItem>
+										<MenuItem Header="Date" Classes="Sort">
+											<MenuItem Classes="SubMenuItem" Header="Ascendent" Name="Date_Ascendent" ToggleType="Radio" GroupName="Sort"/>
+											<MenuItem Classes="SubMenuItem" Header="Descendent" Name="Date_Descendent" ToggleType="Radio" GroupName="Sort"/>
+										</MenuItem>
+										<MenuItem Header="Type" Classes="Sort">
+											<MenuItem Classes="SubMenuItem" Header="Ascendent" Name="Type_Ascendent" ToggleType="Radio" GroupName="Sort"/>
+											<MenuItem Classes="SubMenuItem" Header="Descendent" Name="Type_Descendent" ToggleType="Radio" GroupName="Sort"/>
+										</MenuItem>
+
+									</MenuFlyout>
+								</DropDownButton.Flyout>
+
+							</DropDownButton>
+						</StackPanel>
 					</Grid>
 
 					<Grid Grid.Row="1">
@@ -149,10 +183,17 @@
 
 	<Window.Styles>
 
+		<Style Selector="Window">
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Background" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+		</Style>
+
 		<Style Selector="TabItem">
 
 			<Setter Property="Foreground" Value="{DynamicResource Color3}"/>
-			<Setter Property="Margin" Value="0,0,0,10"/>
 
 			<Style Selector="^ PathIcon.SVGIcon">
 				<Setter Property="Margin" Value="0,10,0,-10"/>
@@ -181,10 +222,11 @@
 
 			<Setter Property="Template">
 				<ControlTemplate>
-					<Border
-							Background="Transparent"							
+					<Border			
 							Padding="{TemplateBinding Padding}"
+							Margin="0,5,0,10"
 					>
+
 						<ContentPresenter Name="PART_ContentPresenter"
 										  Content="{TemplateBinding Header}"
 										  ContentTemplate="{TemplateBinding HeaderTemplate}"
@@ -193,8 +235,8 @@
 										  
 					</Border>
 				</ControlTemplate>
-			</Setter>
-
+			</Setter>			
+			
 			<Style Selector="^.TabItemSubOptions">
 				
 				<Style Selector="^ PathIcon.SVGIconSubOptions">
@@ -230,14 +272,15 @@
 			<Style Selector="^:pointerover">
 				<Setter Property="Cursor" Value="Hand" />
 				<Setter Property="Foreground" Value="{DynamicResource Color2}" />
-				<Setter Property="RenderTransform" Value="Scale(1.1, 1.1)" />
 
 				<Style Selector="^ PathIcon.SVGIcon">
 					<Setter Property="Margin" Value="0" />
+					<Setter Property="RenderTransform" Value="Scale(1.1, 1.1)" />
 				</Style>
 
 				<Style Selector="^ TextBlock.TabItemName">
-					<Setter Property="Opacity" Value="1"/>					
+					<Setter Property="Opacity" Value="1"/>	
+					<Setter Property="RenderTransform" Value="Scale(1.1, 1.1)" />				
 				</Style>
 
 			</Style>
@@ -245,8 +288,13 @@
 			<Style Selector="^:selected">
 				<Setter Property="Foreground" Value="{DynamicResource Color1}" />
 			</Style>
-			
+
+		</Style>
+
+		<Style Selector="DropDownButton.Sort /template/ PathIcon#DropDownGlyph">
+			<Setter Property="IsVisible" Value="False"/>
 		</Style>
 		
 	</Window.Styles>
+
 </Window>

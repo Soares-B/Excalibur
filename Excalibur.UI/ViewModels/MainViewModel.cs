@@ -36,4 +36,9 @@ public partial class MainViewModel : ObservableObject
     {
         Medias = library.QuerySearch(value);
     }
+
+    public void SetSort(string sort)
+    {
+        library.ConfigChange("SortSelected", sort);
+    }
 }

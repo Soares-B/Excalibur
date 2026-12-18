@@ -25,7 +25,7 @@
 				Stretch="UniformToFill"
 				IsVisible="{Binding HasCover}"
 			/>
-			<TextBlock Text="{Binding Name}" IsVisible="{Binding HasNoCover}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18"/>
+			<TextBlock Text="{Binding Name}" IsVisible="{Binding HasNoCover}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18" Foreground="{DynamicResource Color1}" />
 		</Grid>
 	</Border>
 

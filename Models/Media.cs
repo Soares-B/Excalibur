@@ -5,6 +5,8 @@ public class Media
 {
     public string Name { get; private set; }
     public int Year { get; private set; }
+
+    public DateTime DateTimeAdded {get; private set;}
     public long Id { get; private set;}
     public Cover Cover { get; private set; }
     public bool HasCover => !string.IsNullOrWhiteSpace(Cover.Path);
@@ -22,6 +24,8 @@ public class Media
         {
             Year = year;
         }
+
+        DateTimeAdded = DateTime.Now;
 
         Category = category;
         Cover = new Cover(coverPath);

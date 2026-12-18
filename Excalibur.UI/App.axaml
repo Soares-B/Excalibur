@@ -26,6 +26,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#A2BCC4" />
                     <SolidColorBrush x:Key="Color4" Color="#36486A" />
                     <SolidColorBrush x:Key="Color5" Color="#293853" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Miku}">
@@ -34,6 +36,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#94D1D2" />
                     <SolidColorBrush x:Key="Color4" Color="#00454C" />
                     <SolidColorBrush x:Key="Color5" Color="#000100" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Dreams}">
@@ -42,6 +46,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#654766" />
                     <SolidColorBrush x:Key="Color4" Color="#361E2D" />
                     <SolidColorBrush x:Key="Color5" Color="#28091A" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Trials}">
@@ -50,6 +56,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#E23B95" />
                     <SolidColorBrush x:Key="Color4" Color="#7C033E" />
                     <SolidColorBrush x:Key="Color5" Color="#000000" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Vampire}">
@@ -58,6 +66,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#DF524C" />
                     <SolidColorBrush x:Key="Color4" Color="#E02830" />
                     <SolidColorBrush x:Key="Color5" Color="#6D181D" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Savant}">
@@ -66,6 +76,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#6BCDE6" />
                     <SolidColorBrush x:Key="Color4" Color="#0B2484" />
                     <SolidColorBrush x:Key="Color5" Color="#101C4A" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Mist}">
@@ -74,6 +86,8 @@
                     <SolidColorBrush x:Key="Color3" Color="#6D874B" />
                     <SolidColorBrush x:Key="Color4" Color="#2D3F2F" />
                     <SolidColorBrush x:Key="Color5" Color="#07120C" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Milk}">
@@ -82,9 +96,21 @@
                     <SolidColorBrush x:Key="Color3" Color="#AA332F" />
                     <SolidColorBrush x:Key="Color4" Color="#532740" />
                     <SolidColorBrush x:Key="Color5" Color="#0D0D15" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
                 </ResourceDictionary>
 
-            </ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="{x:Static themes:ThemeVariants.Proxy}">
+                    <SolidColorBrush x:Key="Color1" Color="#D8DAD5" />
+                    <SolidColorBrush x:Key="Color2" Color="#D1C5B9" />
+                    <SolidColorBrush x:Key="Color3" Color="#3169A2" />
+                    <SolidColorBrush x:Key="Color4" Color="#1B4B60" />
+                    <SolidColorBrush x:Key="Color5" Color="#0C0C11" />
+
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="Color4" />                                        
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>            
         </ResourceDictionary>
     </Application.Resources>
 </Application>
