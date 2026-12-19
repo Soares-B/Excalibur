@@ -15,7 +15,7 @@
 		Width="150"
 		Height="220"
 		Background="{DynamicResource Color3}"
-		Margin="20"
+		Margin="15"
 		CornerRadius="10"
 		ClipToBounds="True"
 	>

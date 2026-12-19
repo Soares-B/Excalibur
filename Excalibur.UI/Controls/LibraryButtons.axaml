@@ -1,0 +1,44 @@
+<UserControl
+	xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	x:Class="Excalibur.UI.Controls.LibraryButtons"
+	xmlns:vm="using:Excalibur.UI.ViewModels"
+	x:DataType="vm:MainViewModel"
+>
+	<DropDownButton Classes="Sort">					
+		<StackPanel Orientation="Horizontal" Spacing="4" Margin="2">
+			<PathIcon
+				Width="16"
+				Height="16"
+				Data="{Binding Icons.FilterIcon}"
+			/>
+			<TextBlock Text="Filter" FontSize="16" />
+		</StackPanel>
+
+		<DropDownButton.Flyout>
+			<MenuFlyout FlyoutPresenterClasses="Sort">
+
+				<MenuItem Header="Name" Classes="Sort">
+					<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Name_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Name_Ascending}"
+					  Click="SortSelect"/>
+					<MenuItem Classes="SubMenuItem" Header="Descending" Name="Name_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Name_Descending}"
+					  Click="SortSelect"/>
+				</MenuItem>
+				<MenuItem Header="Date" Classes="Sort">
+					<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Date_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Date_Ascending}"
+					  Click="SortSelect"/>
+					<MenuItem Classes="SubMenuItem" Header="Descending" Name="Date_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Date_Descending}"
+					  Click="SortSelect"/>
+				</MenuItem>
+				<MenuItem Header="Category" Classes="Sort">
+					<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Category_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Category_Ascending}"
+					  Click="SortSelect"/>
+					<MenuItem Classes="SubMenuItem" Header="Descending" Name="Category_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Category_Descending}"
+					  Click="SortSelect"/>
+				</MenuItem>
+
+			</MenuFlyout>
+		</DropDownButton.Flyout>
+
+	</DropDownButton>
+</UserControl>

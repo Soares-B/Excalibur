@@ -50,9 +50,16 @@ public partial class AddMediaViewModel : ObservableValidator
 
         switch (extension.ToLowerInvariant())
         {
-            //Books
+            // Books
+            case "pdf":
             case "epub":
                 library.AddMedia(new Book(MediaName, insertYear, insertCover), MediaPath);
+                MediaAdded?.Invoke();
+                break;
+            // Games
+            case "lnk":
+            case "exe":
+                library.AddMedia(new Game(MediaName, insertYear, insertCover), MediaPath);
                 MediaAdded?.Invoke();
                 break;
         }

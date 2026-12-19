@@ -24,6 +24,11 @@ public partial class AddMediaWindow : Window
         DataContext = vm;
     }
 
+    public void CloseWindow(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
     private async void OpenStorage(object? sender, RoutedEventArgs e)
     {
         var files = await StorageProvider.OpenFilePickerAsync(

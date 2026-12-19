@@ -43,37 +43,7 @@
 						</Grid>
 						
 						<StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-							<DropDownButton Classes="Sort">
-								
-								<StackPanel Orientation="Horizontal" Spacing="4">
-									<PathIcon
-										Width="16"
-										Height="16"
-										Data="{Binding Icons.FilterIcon}"
-									/>
-									<TextBlock Text="Filter" FontSize="16" />
-								</StackPanel>
-
-								<DropDownButton.Flyout>
-									<MenuFlyout FlyoutPresenterClasses="Sort">
-
-										<MenuItem Header="Name" Classes="Sort">
-											<MenuItem Classes="SubMenuItem" Header="Ascendent" Name="Name_Ascendent" ToggleType="Radio" GroupName="Sort"/>
-											<MenuItem Classes="SubMenuItem" Header="Descendent" Name="Name_Descendent" ToggleType="Radio" GroupName="Sort"/>
-										</MenuItem>
-										<MenuItem Header="Date" Classes="Sort">
-											<MenuItem Classes="SubMenuItem" Header="Ascendent" Name="Date_Ascendent" ToggleType="Radio" GroupName="Sort"/>
-											<MenuItem Classes="SubMenuItem" Header="Descendent" Name="Date_Descendent" ToggleType="Radio" GroupName="Sort"/>
-										</MenuItem>
-										<MenuItem Header="Type" Classes="Sort">
-											<MenuItem Classes="SubMenuItem" Header="Ascendent" Name="Type_Ascendent" ToggleType="Radio" GroupName="Sort"/>
-											<MenuItem Classes="SubMenuItem" Header="Descendent" Name="Type_Descendent" ToggleType="Radio" GroupName="Sort"/>
-										</MenuItem>
-
-									</MenuFlyout>
-								</DropDownButton.Flyout>
-
-							</DropDownButton>
+							<controls:LibraryButtons />
 						</StackPanel>
 					</Grid>
 
@@ -293,6 +263,16 @@
 
 		<Style Selector="DropDownButton.Sort /template/ PathIcon#DropDownGlyph">
 			<Setter Property="IsVisible" Value="False"/>
+		</Style>
+
+		<Style Selector="MenuItem.SubMenuItem">
+			<Style Selector="^:pointerover">
+				<Setter Property="Cursor" Value="Hand"/>
+			</Style>
+		</Style>
+
+		<Style Selector="DropDownButton:pointerover">
+			<Setter Property="Cursor" Value="Hand"/>
 		</Style>
 		
 	</Window.Styles>

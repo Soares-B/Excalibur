@@ -19,17 +19,27 @@ public partial class MainViewModel : ObservableObject
 
     public List<KeyValuePair<string, ThemeVariant>> Themes { get; } = ThemeVariants.Themes.ToList();
 
+    public Dictionary<string, string> Configs = new();
+
+    public Dictionary<string, bool> SortTypes { get; } = new();
+
     [ObservableProperty]
     private string queryMedia = "";
 
+    [ObservableProperty]
+    private string currentSort = "Name_Ascending";
+
     public MainViewModel()
     {
+        Configs = library.GetConfig();
+        CurrentSort = Configs["CurrentSort"];
+
         RefreshMedias();
     }
-    
+
     public void RefreshMedias()
     {
-        Medias = library.AllMedias().ToList();
+        Medias = library.RefreshMedias().ToList();
     }
 
     partial void OnQueryMediaChanged(string value)
@@ -40,5 +50,6 @@ public partial class MainViewModel : ObservableObject
     public void SetSort(string sort)
     {
         library.ConfigChange("SortSelected", sort);
+        CurrentSort = sort;
     }
 }

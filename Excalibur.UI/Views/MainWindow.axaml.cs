@@ -29,17 +29,4 @@ public partial class MainWindow : Window
 
         await add.ShowDialog(this);
     }
-
-    public void SortSelect(object? sender, RoutedEventArgs e)
-    {
-        if (sender is MenuItem menuItem)
-        {
-            string selected = menuItem.Name?.ToString();
-
-            if(!string.IsNullOrWhiteSpace(selected))
-            {
-                vm.SetSort(selected);
-            }
-        }
-    }
 }

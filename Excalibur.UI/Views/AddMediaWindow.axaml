@@ -31,7 +31,7 @@
             <Button Content="{Binding CoverPath}" Width="250" Click="OpenStorage" Tag="Cover" />
         </StackPanel>
 
-        <Button Grid.Row="2" Grid.Column="0" Content="Cancel" Width="175" HorizontalAlignment="Center" HorizontalContentAlignment="Center" />
+        <Button Grid.Row="2" Grid.Column="0" Content="Cancel" Width="175" HorizontalAlignment="Center" HorizontalContentAlignment="Center" Click="CloseWindow"/>
 
         <Button Grid.Row="2" Grid.Column="1" Content="Add" Command="{Binding AddMediaCommand}" Width="175" HorizontalAlignment="Center" HorizontalContentAlignment="Center" />
     </Grid>
