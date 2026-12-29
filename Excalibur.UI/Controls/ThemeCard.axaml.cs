@@ -25,16 +25,15 @@ public partial class ThemeCard : UserControl
         tn = kv.Key;
         var t = kv.Value;
 
-        Card.Background = Get("Color4", t);
-        Card.BorderBrush = Get("Color3", t);
+        Card.Background = Get("Color5", t);
+        Card.BorderBrush = Get("Color4", t);
         Title.Foreground = Get("Color1", t);
 
         Sw1.Background = Get("Color1", t);
         Sw2.Background = Get("Color2", t);
-        Sw3.Background = Get("Color3", t);
-        Sw4.Background = Get("Color4", t);
-        Sw4.BorderBrush = Get("Color1", t);
-        Sw5.Background = Get("Color5", t);
+        Sw3.Background = Get("Color4", t);
+        Sw4.Background = Get("Color6", t);      
+        Sw5.Background = Get("Color7", t);      
         Bttn.Background = Get("Color5", t);
         Bttn.Foreground = Get("Color1", t);
     }

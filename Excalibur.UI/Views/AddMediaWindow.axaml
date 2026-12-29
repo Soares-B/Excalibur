@@ -8,17 +8,17 @@
     Height="300"
     Title="Add Media"
     CanResize="False"
-    Background="{DynamicResource Color5}"
+    Background="{DynamicResource Color7}"
 >
     <Grid RowDefinitions="*,*,*" ColumnDefinitions="*,*" Margin="40,40,40,20">
         <StackPanel Grid.Row="0" Grid.Column="0" Margin="10" Spacing="4">
             <TextBlock Text="Media name*" Foreground="{DynamicResource Color1}" />
-            <TextBox Text="{Binding MediaName, Mode=TwoWay}" />
+            <TextBox Text="{Binding MediaName, Mode=TwoWay}" Background="{DynamicResource Color4}" />
         </StackPanel>
 
         <StackPanel Grid.Row="0" Grid.Column="1" Margin="10" Spacing="4">
             <TextBlock Text="Media year" Foreground="{DynamicResource Color1}" />
-            <TextBox Text="{Binding MediaYear, Mode=TwoWay}" />
+            <TextBox Text="{Binding MediaYear, Mode=TwoWay}" Background="{DynamicResource Color4}" />
         </StackPanel>
 
         <StackPanel Grid.Row="1" Grid.Column="0" Margin="10" Spacing="4">

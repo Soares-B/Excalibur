@@ -15,6 +15,8 @@ public class Library : IDisposable
 
     public IReadOnlyList<Media> AllMedias() => Medias;
 
+    public IReadOnlyList<Media> RefreshMedias() => Medias = database.GetAllMedias();
+
     public IReadOnlyList<Media> QuerySearch(string query)
     {
         var MediasQueried = Medias

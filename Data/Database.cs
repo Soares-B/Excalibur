@@ -1,5 +1,6 @@
 using Microsoft.Data.Sqlite;
 using Excalibur.Models;
+using System.Transactions;
 
 internal class Database : IDisposable
 {
@@ -51,17 +52,11 @@ internal class Database : IDisposable
             command.ExecuteNonQuery();
 
             command.CommandText = @"
-                INSERT INTO Config (SelectedTheme)
-                SELECT 'Saber'
+                INSERT INTO Config (SelectedTheme, SortSelected)
+                SELECT 'Saber', 'Name_Ascending'
                 WHERE NOT EXISTS (SELECT 1 FROM Config);
             ";
-            command.ExecuteNonQuery();
-
-            command.CommandText = @"
-                INSERT INTO Config (SortSelected)
-                SELECT 'Name_Ascendent'
-                WHERE NOT EXISTS (SELECT 1 FROM Config);
-            ";
+  
             command.ExecuteNonQuery();
             
             command.CommandText = @"
@@ -289,7 +284,8 @@ internal class Database : IDisposable
     {
         Dictionary<string, string> configs = new()
         {
-            ["CurrentTheme"] = "Saber"
+            ["CurrentTheme"] = "Saber",
+            ["CurrentSort"] = "Name_Ascending"
         };
         
         using var command = connection.CreateCommand();
@@ -300,7 +296,8 @@ internal class Database : IDisposable
 
         if (reader.Read())
         {
-            configs["CurrentTheme"] = reader.GetString(reader.GetOrdinal("SelectedTheme"));   
+            configs["CurrentTheme"] = reader.GetString(reader.GetOrdinal("SelectedTheme"));
+            configs["CurrentSort"] = reader.GetString(reader.GetOrdinal("SortSelected"));
         }
 
         return configs;
@@ -330,41 +327,103 @@ internal class Database : IDisposable
     
     public List<Media> GetAllMedias()
     {
-        List<Media> DBMedias = new List<Media>();
-        using var command = connection.CreateCommand();
-        command.CommandText = @"
-            SELECT * FROM Medias
-            LEFT JOIN Books ON Medias.Id = Books.MediaID
-            LEFT JOIN Games ON Medias.Id = Games.MediaID
-        ";
-
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
+        using var transaction = connection.BeginTransaction();
+        try
         {
-            int id = reader.GetInt32(reader.GetOrdinal("Id"));
-            string name = reader.GetString(reader.GetOrdinal("Name"));
-            int year = reader.GetInt32(reader.GetOrdinal("Year"));
-            string category = reader.GetString(reader.GetOrdinal("Category"));
-            string? coverPath = reader.IsDBNull(reader.GetOrdinal("CoverPath")) ? null : reader.GetString(reader.GetOrdinal("CoverPath"));
-            string? author = reader.IsDBNull(reader.GetOrdinal("Author")) ? null : reader.GetString(reader.GetOrdinal("Author"));
-            string? developer = reader.IsDBNull(reader.GetOrdinal("Developer")) ? null : reader.GetString(reader.GetOrdinal("Developer"));
 
-            switch (category)
+            List<Media> DBMedias = new List<Media>();
+            using var command = connection.CreateCommand();
+            using var settingsCommand = connection.CreateCommand();
+
+            command.Transaction = transaction;
+            settingsCommand.Transaction = transaction;
+
+            settingsCommand.CommandText = @"SELECT * FROM Config";
+
+            using var settingsReader = settingsCommand.ExecuteReader();
+            string sortSelected = "";
+
+            if (settingsReader.Read())
             {
-                case "Book":
-                    var book = new Book(name, year, coverPath, author);
-                    book.InsertID(id);
-                    DBMedias.Add(book);
+                sortSelected = settingsReader.GetString(settingsReader.GetOrdinal("SortSelected"));
+            }
+            else
+            {
+                sortSelected = "Name_Ascending";
+            }
+
+            System.Diagnostics.Debug.WriteLine($"Sort lido do banco: {sortSelected}");
+
+            string orderbysort = "";
+
+            switch (sortSelected)
+            {
+                case "Name_Ascending":
+                    orderbysort = "ORDER BY Medias.Name COLLATE NOCASE ASC";
                     break;
-                case "Game":
-                    var game = new Game(name, year, coverPath, developer);
-                    game.InsertID(id);
-                    DBMedias.Add(game);
+                case "Name_Descending":
+                    orderbysort = "ORDER BY Medias.Name COLLATE NOCASE DESC";
+                    break;
+                case "Date_Ascending":
+                    orderbysort = "ORDER BY Medias.DateTimeAdded COLLATE NOCASE ASC";
+                    break;
+                case "Date_Descending":
+                    orderbysort = "ORDER BY Medias.DateTimeAdded COLLATE NOCASE DESC";
+                    break;
+                case "Category_Ascending":
+                    orderbysort = "ORDER BY Medias.Category ASC, Medias.Name COLLATE NOCASE ASC";
+                    break;
+                case "Category_Descending":
+                    orderbysort = "ORDER BY Medias.Category DESC, Medias.Name COLLATE NOCASE ASC";
+                    break;
+                default:
+                    orderbysort = "ORDER BY Medias.Name COLLATE NOCASE ASC";
                     break;
             }
-        }
 
-        return DBMedias;
+            command.CommandText = @$"
+                SELECT * FROM Medias
+                LEFT JOIN Books ON Medias.Id = Books.MediaID
+                LEFT JOIN Games ON Medias.Id = Games.MediaID
+                {orderbysort}
+            ";
+
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                int id = reader.GetInt32(reader.GetOrdinal("Id"));
+                string name = reader.GetString(reader.GetOrdinal("Name"));
+                int year = reader.GetInt32(reader.GetOrdinal("Year"));
+                string date = reader.GetString(reader.GetOrdinal("DateTimeAdded"));
+                string category = reader.GetString(reader.GetOrdinal("Category"));
+                string? coverPath = reader.IsDBNull(reader.GetOrdinal("CoverPath")) ? null : reader.GetString(reader.GetOrdinal("CoverPath"));
+                string? author = reader.IsDBNull(reader.GetOrdinal("Author")) ? null : reader.GetString(reader.GetOrdinal("Author"));
+                string? developer = reader.IsDBNull(reader.GetOrdinal("Developer")) ? null : reader.GetString(reader.GetOrdinal("Developer"));
+
+                switch (category)
+                {
+                    case "Book":
+                        var book = new Book(name, year, date, coverPath, author);
+                        book.InsertID(id);
+                        DBMedias.Add(book);
+                        break;
+                    case "Game":
+                        var game = new Game(name, year, date, coverPath, developer);
+                        game.InsertID(id);
+                        DBMedias.Add(game);
+                        break;
+                }
+            }
+
+            transaction.Commit();
+            return DBMedias;
+        }
+        catch
+        {
+            transaction.Rollback();
+            List<Media> empty = new();
+            return empty;
+        }
     }
 
     public void Dispose() => connection.Dispose();

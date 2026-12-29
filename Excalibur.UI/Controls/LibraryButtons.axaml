@@ -5,40 +5,121 @@
 	xmlns:vm="using:Excalibur.UI.ViewModels"
 	x:DataType="vm:MainViewModel"
 >
-	<DropDownButton Classes="Sort">					
-		<StackPanel Orientation="Horizontal" Spacing="4" Margin="2">
-			<PathIcon
-				Width="16"
-				Height="16"
-				Data="{Binding Icons.FilterIcon}"
-			/>
-			<TextBlock Text="Filter" FontSize="16" />
+	<Border Background="{DynamicResource Color6}" CornerRadius="5" Margin="10,0,10,0" HorizontalAlignment="Right">
+		<StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="10">
+
+			<DropDownButton Classes="Sort" Background="{DynamicResource Color4}">
+				<StackPanel Orientation="Horizontal" Spacing="4" Margin="2">
+					<PathIcon
+						Width="16"
+						Height="16"
+						Data="{Binding Icons.FilterIcon}"
+				/>
+					<TextBlock Text="Sort" FontSize="16" />
+				</StackPanel>
+
+				<DropDownButton.Flyout>
+					<MenuFlyout FlyoutPresenterClasses="Sort">
+
+						<MenuItem Header="Name" Classes="Sort">
+							<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Name_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Name_Ascending}"
+								Click="SortSelect"/>
+							<MenuItem Classes="SubMenuItem" Header="Descending" Name="Name_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Name_Descending}"
+								Click="SortSelect"/>
+						</MenuItem>
+						<MenuItem Header="Date" Classes="Sort">
+							<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Date_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Date_Ascending}"
+								Click="SortSelect"/>
+							<MenuItem Classes="SubMenuItem" Header="Descending" Name="Date_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Date_Descending}"
+								Click="SortSelect"/>
+						</MenuItem>
+						<MenuItem Header="Category" Classes="Sort">
+							<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Category_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Category_Ascending}"
+								Click="SortSelect"/>
+							<MenuItem Classes="SubMenuItem" Header="Descending" Name="Category_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Category_Descending}"
+								Click="SortSelect"/>
+						</MenuItem>
+
+					</MenuFlyout>
+				</DropDownButton.Flyout>
+
+			</DropDownButton>
+		
+			<DropDownButton Classes="Filter" Background="{DynamicResource Color4}">
+				<StackPanel Orientation="Horizontal" Spacing="4" Margin="2" VerticalAlignment="Stretch">
+					<PathIcon
+						Width="16"
+						Height="16"
+						Data="{Binding Icons.TypesIcon}"
+				/>
+					<TextBlock Text="Categories" FontSize="16" />
+				</StackPanel>
+
+				<DropDownButton.Flyout>
+					<MenuFlyout FlyoutPresenterClasses="Filter">
+						<CheckBox Classes="FilterCheck" Name="AudioCheck" Content="Audio" IsChecked="True" HorizontalAlignment="Stretch"/>
+						<CheckBox Classes="FilterCheck" Name="BookCheck" Content="Books" IsChecked="True"/>
+						<CheckBox Classes="FilterCheck" Name="GameCheck" Content="Games" IsChecked="True"/>
+						<CheckBox Classes="FilterCheck" Name="VideoCheck" Content="Video" IsChecked="True"/>
+					</MenuFlyout>
+				</DropDownButton.Flyout>					
+			</DropDownButton>
+
+			<DropDownButton Classes="Visalization" Background="{DynamicResource Color4}">
+				<StackPanel Orientation="Horizontal" Spacing="4" Margin="2" VerticalAlignment="Stretch">
+					<PathIcon
+						Width="16"
+						Height="16"
+						Data="{Binding Icons.ViewsIcon}"
+				/>
+					<TextBlock Text="Visualization" FontSize="16" />
+				</StackPanel>
+
+				<DropDownButton.Flyout>
+					<MenuFlyout FlyoutPresenterClasses="Visualization">
+
+					</MenuFlyout>
+				</DropDownButton.Flyout>
+			</DropDownButton>
 		</StackPanel>
+	</Border>
 
-		<DropDownButton.Flyout>
-			<MenuFlyout FlyoutPresenterClasses="Sort">
+	<UserControl.Styles>
 
-				<MenuItem Header="Name" Classes="Sort">
-					<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Name_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Name_Ascending}"
-					  Click="SortSelect"/>
-					<MenuItem Classes="SubMenuItem" Header="Descending" Name="Name_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Name_Descending}"
-					  Click="SortSelect"/>
-				</MenuItem>
-				<MenuItem Header="Date" Classes="Sort">
-					<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Date_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Date_Ascending}"
-					  Click="SortSelect"/>
-					<MenuItem Classes="SubMenuItem" Header="Descending" Name="Date_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Date_Descending}"
-					  Click="SortSelect"/>
-				</MenuItem>
-				<MenuItem Header="Category" Classes="Sort">
-					<MenuItem Classes="SubMenuItem" Header="Ascending" Name="Category_Ascending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Category_Ascending}"
-					  Click="SortSelect"/>
-					<MenuItem Classes="SubMenuItem" Header="Descending" Name="Category_Descending" ToggleType="Radio" GroupName="Sort" IsChecked="{Binding CurrentSort, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Category_Descending}"
-					  Click="SortSelect"/>
-				</MenuItem>
+		<Style Selector="DropDownButton">
+			<Setter Property="Padding" Value="10,2,10,2"/>
+		</Style>
 
-			</MenuFlyout>
-		</DropDownButton.Flyout>
+		<Style Selector="DropDownButton /template/ PathIcon#DropDownGlyph">
+			<Setter Property="IsVisible" Value="False"/>
+		</Style>
 
-	</DropDownButton>
+		<Style Selector="MenuItem.SubMenuItem">
+			<Style Selector="^:pointerover">
+				<Setter Property="Cursor" Value="Hand"/>
+			</Style>
+		</Style>
+
+		<Style Selector="DropDownButton:pointerover">
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<Style Selector="CheckBox.FilterCheck">
+			<Setter Property="Foreground" Value="#FFFFFF"/>
+		</Style>
+
+		<Style Selector="CheckBox.FilterCheck /template/ Border#NormalRectangle">
+			<Setter Property="Background" Value="{DynamicResource Color4}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource Color5}"/>
+		</Style>
+
+		<Style Selector="CheckBox.FilterCheck:checked /template/ Border#NormalRectangle">
+			<Setter Property="Background" Value="{DynamicResource Color3}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource Color4}"/>
+		</Style>
+
+		<Style Selector="CheckBox.FilterCheck:checked /template/ Path#CheckGlyph">
+			<Setter Property="Fill" Value="#FFFFFF"/>
+		</Style>
+	</UserControl.Styles>
 </UserControl>

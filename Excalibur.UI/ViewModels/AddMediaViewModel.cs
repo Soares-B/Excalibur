@@ -4,6 +4,8 @@ using CommunityToolkit.Mvvm.Input;
 using Excalibur.Models;
 using System.IO;
 using System;
+using System.IO;
+using Lnk;
 
 namespace Excalibur.UI.ViewModels;
 
@@ -48,6 +50,16 @@ public partial class AddMediaViewModel : ObservableValidator
         int insertYear = int.TryParse(MediaYear, out int year) ? year : 0;
         string? insertCover = CoverPath != string.Empty ? CoverPath : null;
 
+        if (extension.ToLowerInvariant() == "lnk")
+        {
+            LnkFile shortcutFile = Lnk.Lnk.LoadFile(MediaPath);
+            var target = Path.Combine(
+                shortcutFile.LocalPath ?? "",
+                shortcutFile.CommonPath ?? ""
+            );
+            extension = Path.GetExtension(target).TrimStart('.');
+        }
+
         switch (extension.ToLowerInvariant())
         {
             // Books
@@ -56,8 +68,7 @@ public partial class AddMediaViewModel : ObservableValidator
                 library.AddMedia(new Book(MediaName, insertYear, insertCover), MediaPath);
                 MediaAdded?.Invoke();
                 break;
-            // Games
-            case "lnk":
+            // Games        
             case "exe":
                 library.AddMedia(new Game(MediaName, insertYear, insertCover), MediaPath);
                 MediaAdded?.Invoke();

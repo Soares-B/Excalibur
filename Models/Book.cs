@@ -4,8 +4,8 @@ public class Book : Media
 {
     public string? Author { get; private set; }
 
-    public Book(string name, int year, string? coverPath = null, string? author = null)
-        : base(name, year, MediaCategory.Book, coverPath)
+    public Book(string name, int year, string? date = null, string? coverPath = null, string? author = null)
+        : base(name, year, MediaCategory.Book, date, coverPath)
     {
         Author = author;
     }

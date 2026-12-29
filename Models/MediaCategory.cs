@@ -1,13 +1,9 @@
 namespace Excalibur.Models;
 
 public enum MediaCategory
-{
-    Anime,
+{    
+    Audio,
     Book,
     Game,
-    LightNovel,
-    Manga,
-    Movie,
-    Music,
-    Serie,
+    Video,
 }

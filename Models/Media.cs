@@ -13,7 +13,7 @@ public class Media
     public bool HasNoCover => !HasCover;
     public MediaCategory Category { get; private set; }
 
-    public Media(string name, int year, MediaCategory category, string? coverPath = null)
+    public Media(string name, int year, MediaCategory category, string? date = null, string? coverPath = null)
     {
         Name = name;
 
@@ -25,7 +25,7 @@ public class Media
             Year = year;
         }
 
-        DateTimeAdded = DateTime.Now;
+        DateTimeAdded = DateTime.TryParse(date, out var dateparsed) ? dateparsed : DateTime.Now;
 
         Category = category;
         Cover = new Cover(coverPath);

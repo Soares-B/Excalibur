@@ -4,20 +4,22 @@
 	xmlns:converters="using:Excalibur.UI.Converters"
 	x:Class="Excalibur.UI.Controls.MediaCard"
 	xmlns:model="using:Excalibur.Models"
+	xmlns:vm="using:Excalibur.UI.ViewModels"
 	x:DataType="model:Media"
 >
 
 <UserControl.Resources>
 		<converters:PathToBitmapConverter x:Key="PathToBitmapConverter"/>
 </UserControl.Resources>
-
+	
 	<Border
-		Width="150"
-		Height="220"
-		Background="{DynamicResource Color3}"
+		Width="140"
+		Height="210"
+		Background="{DynamicResource Color4}"
 		Margin="15"
 		CornerRadius="10"
 		ClipToBounds="True"
+		PointerPressed="SelectMedia"
 	>
 		<Grid>
 			<Image
@@ -43,12 +45,12 @@
 				<Animation Duration="0:0:1.5" Easing="CubicEaseInOut">
 					<KeyFrame Cue="0%">
 						<Setter Property="Opacity" Value="0"/>
-						<Setter Property="Margin" Value="20,40,20,0"/>
+						<Setter Property="Margin" Value="15,30,15,0"/>
 					</KeyFrame>
 					
 					<KeyFrame Cue="100%">
 						<Setter Property="Opacity" Value="1"/>
-						<Setter Property="Margin" Value="20"/>
+						<Setter Property="Margin" Value="15"/>
 					</KeyFrame>
 				</Animation>
 			</Style.Animations>
