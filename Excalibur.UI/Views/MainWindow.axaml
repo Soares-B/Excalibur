@@ -67,6 +67,7 @@
 						</Border>
 						
 					</Grid>
+					
 					<controls:MediaDetails Grid.Row="0" Grid.RowSpan="2" IsVisible="{Binding $parent[Window].DataContext.MediaDetailsActive}" DataContext="{Binding SelectedMedia}"/>
 
 				</Grid>

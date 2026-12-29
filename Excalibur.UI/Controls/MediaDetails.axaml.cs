@@ -1,43 +1,47 @@
-using Excalibur.UI.Views;
-using Excalibur.UI.ViewModels;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+    using Excalibur.UI.Views;
+    using Excalibur.UI.ViewModels;
+    using Excalibur.Models;
+    using Avalonia.Controls;
+    using Avalonia.Interactivity;
 
-namespace Excalibur.UI.Controls;
+    namespace Excalibur.UI.Controls;
 
-public partial class MediaDetails : UserControl
-{
-
-    MainWindow mainWindow;
-    MainViewModel mvm;   
-
-    public MediaDetails()
+    public partial class MediaDetails : UserControl
     {
-        InitializeComponent();        
 
-        AttachedToVisualTree += (_, _) =>
+        MainWindow mainWindow;
+        MainViewModel mvm;
+        MediaDetailsViewModel mdvm;
+
+        public MediaDetails()
         {
-            mainWindow = TopLevel.GetTopLevel(this) as MainWindow;
-            mvm = mainWindow?.DataContext as MainViewModel;
+            InitializeComponent();        
 
-            if(mvm != null)
+            AttachedToVisualTree += (_, _) =>
             {
-                mvm.OpenDetails += OnOpenDetails;
-            }
-        };
+                mainWindow = TopLevel.GetTopLevel(this) as MainWindow;
+                mvm = mainWindow?.DataContext as MainViewModel;
+
+                if(mvm != null)
+                {
+                    mvm.OpenDetails += OnOpenDetails;
+                    mdvm = new MediaDetailsViewModel(mvm, (Media)DataContext);
+                    DataContext = mdvm;
+                }                
+            };
         
-    }
+        }
 
-    private void OnOpenDetails()
-    {
-        ShadowBG.Classes.Clear();
-        MainContent.Classes.Clear();
-        ShadowBG.Classes.Add("Start");
-        MainContent.Classes.Add("Start");
-    }
+        private void OnOpenDetails()
+        {
+            ShadowBG.Classes.Clear();
+            MainContent.Classes.Clear();
+            ShadowBG.Classes.Add("Start");
+            MainContent.Classes.Add("Start");
+        }
 
-    public void Close(object? sender, RoutedEventArgs e)
-    {        
-        mvm.MediaDetailsClose();
+        public void Close(object? sender, RoutedEventArgs e)
+        {        
+            mvm.MediaDetailsClose();
+        }
     }
-}

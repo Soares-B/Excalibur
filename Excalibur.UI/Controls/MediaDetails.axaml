@@ -4,7 +4,7 @@
 	x:Class="Excalibur.UI.Controls.MediaDetails"
 	xmlns:model="using:Excalibur.Models"
 	xmlns:vm="using:Excalibur.UI.ViewModels"
-	x:DataType="model:Media"
+	x:DataType="vm:MediaDetailsViewModel"
 	xmlns:converters="using:Excalibur.UI.Converters"
 >
 	<UserControl.Resources>
@@ -15,65 +15,86 @@
 		<Grid ColumnDefinitions="*,4*,*">
 			<Border Grid.Column="1" Background="{DynamicResource Color5}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
 				CornerRadius="10" BoxShadow="0 0 20 10 #40000000" Margin="10" Name="MainContent">
-				<Grid RowDefinitions="*,*" ColumnDefinitions="*,2*">
+				<Grid RowDefinitions="*,*" ColumnDefinitions="*,2*,80">
 
 					<Viewbox Grid.Row="0" Grid.Column="0" Margin="20" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
 						<Border Width="280" Height="420" CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Color4}">
 							<Grid>
 								<Image Source="{Binding Cover.Path, Converter={StaticResource PathToBitmapConverter}}" Stretch="UniformToFill"/>
-								<TextBlock Text="{Binding Name}" IsVisible="{Binding HasNoCover}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Foreground="{DynamicResource Color1}" />
+								<PathIcon
+									Width="80"
+									Height="80"
+									Data="{Binding $parent[Window].((vm:MainViewModel)DataContext).Icons.BrokenIcon}"
+									IsVisible="{Binding HasNoCover}"
+									Foreground="{DynamicResource Color1}"
+								/>
 							</Grid>
 						</Border>
 					</Viewbox>
 
-					<Grid Grid.Row="0" Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*" Margin="0,30,10,0" VerticalAlignment="Stretch">
-						<TextBlock Grid.Row="0" Text="{Binding Name}" FontSize="26" Margin="1" Foreground="{DynamicResource Color1}"/>
-						<TextBlock Grid.Row="1" Text="{Binding Category}" FontSize="18" Margin="1" Foreground="{DynamicResource Color2}"/>
-						<StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5" Spacing="30">
+					<Viewbox Grid.Row="0" Grid.Column="1" Stretch="Uniform" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+						<Grid RowDefinitions="Auto,Auto,Auto,*" Width="586" Height="328" Margin="0,20,10,0">						
+							<TextBox Grid.Row="0" Text="{Binding NameEdit, Mode=TwoWay}" FontSize="20" Margin="1" Foreground="{DynamicResource Color1}"/>
+							<TextBlock Grid.Row="1" Text="{Binding Category}" FontSize="16" Margin="1" Foreground="{DynamicResource Color2}"/>
+							<StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5" Spacing="25">
 							
-							<Button Height="50" Width="125" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="10">
+								<Button Classes="PlayButton" Height="50" Width="125" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="10">
+									<Button.Content>
+										<StackPanel>
+											<PathIcon
+												Width="20"
+												Height="20"
+												Data="{Binding $parent[Window].((vm:MainViewModel)DataContext).Icons.PlayIcon}"/>
+										</StackPanel>
+									</Button.Content>								
+								</Button>
+
+								<StackPanel VerticalAlignment="Center" Spacing="8">
+									<TextBlock Text="Last Opened" FontSize="14" Foreground="{DynamicResource Color2}"/>
+									<TextBlock Text="[Info]" FontSize="16" Foreground="{DynamicResource Color1}"/>
+								</StackPanel>
+
+								<StackPanel VerticalAlignment="Center" Spacing="8">
+									<TextBlock Text="Added in" FontSize="14" Foreground="{DynamicResource Color2}"/>
+									<TextBlock Text="{Binding DateTimeAdded}" FontSize="16" Foreground="{DynamicResource Color1}"/>
+								</StackPanel>
+
+								<StackPanel VerticalAlignment="Center" Spacing="8">
+									<TextBlock Text="Total Time" FontSize="14" Foreground="{DynamicResource Color2}"/>
+									<TextBlock Text="[Info]" FontSize="16" Foreground="{DynamicResource Color1}"/>
+								</StackPanel>
+
+								<StackPanel VerticalAlignment="Center" Spacing="8">
+									<TextBlock Text="Size" FontSize="14" Foreground="{DynamicResource Color2}"/>
+									<TextBlock Text="[Info]" FontSize="16" Foreground="{DynamicResource Color1}"/>
+								</StackPanel>
+							</StackPanel>						
+						</Grid>
+					</Viewbox>
+
+					<Viewbox Grid.Row="0" Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,5,5,0">
+						<StackPanel Width="36" Height="16" Orientation="Horizontal" Spacing="4">
+							
+							<Button Background="{DynamicResource Color6}" Foreground="{DynamicResource Color1}" Width="16" Height="16" CornerRadius="4" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="2,0,1,0">
 								<Button.Content>
-									<StackPanel>
-										<PathIcon
-											Width="20"
-											Height="20"
-											Data="{Binding $parent[Window].((vm:MainViewModel)DataContext).Icons.PlayIcon}"/>
-									</StackPanel>
-								</Button.Content>								
+									<PathIcon
+										Width="8"
+										Height="8"
+										Data="{Binding $parent[Window].((vm:MainViewModel)DataContext).Icons.EditIcon}"/>
+								</Button.Content>
 							</Button>
 
-							<StackPanel VerticalAlignment="Center" Spacing="8">
-								<TextBlock Text="Last Opened" FontSize="16" Foreground="{DynamicResource Color2}"/>
-								<TextBlock Text="[Info]" FontSize="20" Foreground="{DynamicResource Color1}"/>
-							</StackPanel>
-
-							<StackPanel VerticalAlignment="Center" Spacing="8">
-								<TextBlock Text="Added in" FontSize="16" Foreground="{DynamicResource Color2}"/>
-								<TextBlock Text="{Binding DateTimeAdded, StringFormat='{}{0:dd/MM/yyyy}'}" FontSize="20" Foreground="{DynamicResource Color1}"/>
-							</StackPanel>
-
-							<StackPanel VerticalAlignment="Center" Spacing="8">
-								<TextBlock Text="Total Time" FontSize="16" Foreground="{DynamicResource Color2}"/>
-								<TextBlock Text="[Info]" FontSize="20" Foreground="{DynamicResource Color1}"/>
-							</StackPanel>
-
-							<StackPanel VerticalAlignment="Center" Spacing="8">
-								<TextBlock Text="Size" FontSize="16" Foreground="{DynamicResource Color2}"/>
-								<TextBlock Text="[Info]" FontSize="20" Foreground="{DynamicResource Color1}"/>
-							</StackPanel>
+							<Button Background="{DynamicResource Color6}" Foreground="{DynamicResource Color1}" Width="16" Height="16" CornerRadius="4" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="2">
+								<Button.Content>
+									<PathIcon
+										Width="8"
+										Height="8"
+										Data="{Binding $parent[Window].((vm:MainViewModel)DataContext).Icons.CloseIcon}"/>
+								</Button.Content>
+							</Button>
 						</StackPanel>
-					</Grid>
-
-					<Button Grid.Row="0" Grid.Column="1" Background="{DynamicResource Color6}" Foreground="{DynamicResource Color1}" FontSize="16" VerticalAlignment="Top"
-						HorizontalAlignment="Right"
-						Margin="5" Padding="10" Click="Close" CornerRadius="10">
-						<Button.Content>
-							<PathIcon
-								Width="12"
-								Height="12"
-								Data="{Binding $parent[Window].((vm:MainViewModel)DataContext).Icons.CloseIcon}"/>
-						</Button.Content>
-					</Button>
+					</Viewbox>
+					
 				</Grid>
 			</Border>
 		</Grid>
@@ -120,6 +141,19 @@
 					</KeyFrame>
 				</Animation>
 			</Style.Animations>
+		</Style>
+
+		<Style Selector="Button.PlayButton">
+
+			<Setter Property="Transitions">
+				<Transitions>
+					<TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1"/>
+				</Transitions>
+			</Setter>
+			
+			<Style Selector="^:pressed">
+				<Setter Property="RenderTransform" Value="Scale(0.9, 0.9)"/>
+			</Style>
 		</Style>
 		
 	</UserControl.Styles>

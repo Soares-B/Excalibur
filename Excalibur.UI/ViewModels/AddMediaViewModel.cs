@@ -65,12 +65,12 @@ public partial class AddMediaViewModel : ObservableValidator
             // Books
             case "pdf":
             case "epub":
-                library.AddMedia(new Book(MediaName, insertYear, insertCover), MediaPath);
+                library.AddMedia(new Book(MediaName, insertYear, coverPath: insertCover), MediaPath);
                 MediaAdded?.Invoke();
                 break;
             // Games        
             case "exe":
-                library.AddMedia(new Game(MediaName, insertYear, insertCover), MediaPath);
+                library.AddMedia(new Game(MediaName, insertYear, coverPath: insertCover), MediaPath);
                 MediaAdded?.Invoke();
                 break;
         }

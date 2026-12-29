@@ -403,12 +403,12 @@ internal class Database : IDisposable
                 switch (category)
                 {
                     case "Book":
-                        var book = new Book(name, year, date, coverPath, author);
+                        var book = new Book(name, year, date: date, coverPath: coverPath, author: author);
                         book.InsertID(id);
                         DBMedias.Add(book);
                         break;
                     case "Game":
-                        var game = new Game(name, year, date, coverPath, developer);
+                        var game = new Game(name, year, date: date, coverPath: coverPath, developer: developer);
                         game.InsertID(id);
                         DBMedias.Add(game);
                         break;

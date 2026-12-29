@@ -12,7 +12,7 @@ public class Cover
     {
         Path = path;
 
-        if (!String.IsNullOrWhiteSpace(path))
+        if (!string.IsNullOrWhiteSpace(path) && File.Exists(path))
         {
             using var bitmap = Image.Load(path);
 
