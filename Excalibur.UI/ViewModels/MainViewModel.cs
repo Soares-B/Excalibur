@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using Excalibur.Models;
 using System.Linq;
 using Excalibur.UI.Config;
@@ -20,6 +19,13 @@ public partial class MainViewModel : ObservableObject
     private IReadOnlyList<Media> medias = new List<Media>();
 
     public List<KeyValuePair<string, ThemeVariant>> Themes { get; } = ThemeVariants.Themes.ToList();
+
+    public List<ThemeGroup> ThemeGroups {get;} = new()
+    {
+        new("System", "Excalibur Noir", "Excalibur Magma", "Excalibur Pumpkin", "Excalibur Gold", "Excalibur Forest", "Excalibur Ocean", "Excalibur Iris", "Excalibur Sakura", "Excalibur Cookies"),
+
+        new("Pop Culture", "Saber", "Miku", "Dreams", "Trials", "Vampire", "Savant", "Mist", "Milk", "Proxy", "Gem", "Cappucino")
+    };
 
     public Dictionary<string, string> Configs = new();
 

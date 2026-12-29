@@ -4,7 +4,6 @@
 	xmlns:converters="using:Excalibur.UI.Converters"
 	x:Class="Excalibur.UI.Controls.MediaCard"
 	xmlns:model="using:Excalibur.Models"
-	xmlns:vm="using:Excalibur.UI.ViewModels"
 	x:DataType="model:Media"
 >
 

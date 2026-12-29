@@ -45,7 +45,7 @@ internal class Database : IDisposable
         {
             command.CommandText = @"
                 CREATE TABLE IF NOT EXISTS Config(
-                    SelectedTheme TEXT NOT NULL DEFAULT 'Saber',
+                    SelectedTheme TEXT NOT NULL DEFAULT 'Excalibur Noir',
                     SortSelected TEXT NOT NULL DEFAULT 'Name Ascendent'
                 );
             ";
@@ -53,7 +53,7 @@ internal class Database : IDisposable
 
             command.CommandText = @"
                 INSERT INTO Config (SelectedTheme, SortSelected)
-                SELECT 'Saber', 'Name_Ascending'
+                SELECT 'Excalibur Noir', 'Name_Ascending'
                 WHERE NOT EXISTS (SELECT 1 FROM Config);
             ";
   
@@ -284,7 +284,7 @@ internal class Database : IDisposable
     {
         Dictionary<string, string> configs = new()
         {
-            ["CurrentTheme"] = "Saber",
+            ["CurrentTheme"] = "Excalibur Noir",
             ["CurrentSort"] = "Name_Ascending"
         };
         

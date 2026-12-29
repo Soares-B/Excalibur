@@ -132,17 +132,40 @@
 						</TabItem.Header>
 
 						<ScrollViewer>
-							<ItemsControl ItemsSource="{Binding Themes}">
+							<ItemsControl ItemsSource="{Binding ThemeGroups}">
 
 								<ItemsControl.ItemsPanel>
 									<ItemsPanelTemplate>
-										<WrapPanel />									
+										<StackPanel Spacing="10"/>
 									</ItemsPanelTemplate>
 								</ItemsControl.ItemsPanel>
 
 								<ItemsControl.ItemTemplate>
 									<DataTemplate>
-										<controls:ThemeCard />
+
+										<Expander Header="{Binding Name}"
+											IsExpanded="True"
+											Background="{DynamicResource Color6}"
+										>
+
+											<ItemsControl ItemsSource="{Binding ThemeList}">
+
+												<ItemsControl.ItemsPanel>
+													<ItemsPanelTemplate>
+														<WrapPanel/>
+													</ItemsPanelTemplate>
+												</ItemsControl.ItemsPanel>
+
+												<ItemsControl.ItemTemplate>
+													<DataTemplate>
+														<controls:ThemeCard/>
+													</DataTemplate>
+												</ItemsControl.ItemTemplate>
+
+											</ItemsControl>
+
+										</Expander>
+
 									</DataTemplate>
 								</ItemsControl.ItemTemplate>
 
@@ -264,6 +287,34 @@
 				<Setter Property="Foreground" Value="{DynamicResource Color1}" />
 			</Style>
 
+		</Style>
+
+		<Style Selector="Expander">
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Background" Duration="0:0:0.2" />
+				</Transitions>
+			</Setter>
+		</Style>
+
+		<Style Selector="Expander /template/ ToggleButton">
+			<Style Selector="^:unchecked">
+				<Setter Property="Width" Value="200"/>
+			</Style>
+
+			<Style Selector="^:pointerover">
+				<Setter Property="Cursor" Value="Hand"/>
+			</Style>
+
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Foreground" Duration="0:0:0.2" />
+					<BrushTransition Property="Background" Duration="0:0:0.2" />
+				</Transitions>
+			</Setter>
+
+			<Setter Property="Background" Value="{DynamicResource Color6}"/>
+			<Setter Property="Foreground" Value="{DynamicResource Color1}"/>			
 		</Style>
 		
 	</Window.Styles>

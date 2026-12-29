@@ -18,8 +18,11 @@
 				<Grid RowDefinitions="*,*" ColumnDefinitions="*,2*">
 
 					<Viewbox Grid.Row="0" Grid.Column="0" Margin="20" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-						<Border Width="280" Height="420" CornerRadius="10" ClipToBounds="True">
-							<Image Source="{Binding Cover.Path, Converter={StaticResource PathToBitmapConverter}}" Stretch="UniformToFill"/>
+						<Border Width="280" Height="420" CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Color4}">
+							<Grid>
+								<Image Source="{Binding Cover.Path, Converter={StaticResource PathToBitmapConverter}}" Stretch="UniformToFill"/>
+								<TextBlock Text="{Binding Name}" IsVisible="{Binding HasNoCover}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Foreground="{DynamicResource Color1}" />
+							</Grid>
 						</Border>
 					</Viewbox>
 
